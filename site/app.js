@@ -50,6 +50,11 @@ function normalize(value) {
   return value.normalize("NFKC").toLowerCase();
 }
 
+function lowestPayNumber(pay) {
+  const amounts = typeof pay === "string" && normalize(pay).match(/\d+(?:,\d{3})*(?:\.\d+)?/g);
+  return amounts ? Math.min(...amounts.map((amount) => Number(amount.replaceAll(",", "")))) : null;
+}
+
 function textElement(tag, text, className) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -123,6 +128,10 @@ const sortModes = {
   oldest: (first, second) => compareKnown(first.updated_at, second.updated_at,
     (left, right) => left.localeCompare(right)),
   title: (first, second) => compareKnown(first.sortTitle, second.sortTitle, titleCollator.compare),
+  "pay-lowest": (first, second) => compareKnown(first.payNumber, second.payNumber,
+    (left, right) => left - right),
+  "pay-highest": (first, second) => compareKnown(first.payNumber, second.payNumber,
+    (left, right) => right - left),
   "commute-shortest": (first, second) => compareKnown(commuteFor(first)?.minutes, commuteFor(second)?.minutes,
     (left, right) => left - right),
   "commute-longest": (first, second) => compareKnown(commuteFor(first)?.minutes, commuteFor(second)?.minutes,
@@ -297,6 +306,7 @@ async function loadJobs() {
         ...job,
         updated_at: typeof job.updated_at === "string" && job.updated_at ? job.updated_at : null,
         sortTitle: typeof job.title === "string" ? normalize(job.title.trim()) || null : null,
+        payNumber: lowestPayNumber(job.pay),
         business_name: businessName,
         employment_types: employmentTypes,
         shift_periods: shiftPeriods,
