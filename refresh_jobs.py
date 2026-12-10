@@ -120,7 +120,8 @@ def post_json(host, path, key_name, payload):
                     quota_error = json.load(error).get("error", {})
                 except (ValueError, OSError):
                     quota_error = {}
-                if quota_error.get("type") == "insufficient_quota":
+                quota_codes = {quota_error.get("type"), quota_error.get("code")}
+                if quota_codes & {"insufficient_quota", "credit_balance_exhausted"}:
                     raise RuntimeError("OpenAI API quota exhausted; check the API project's billing balance") from None
             if error.code not in {408, 429, 500, 502, 503, 504, 529}:
                 raise RuntimeError(failure) from None

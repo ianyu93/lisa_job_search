@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from peel_geocoder import resolve_peel_address
 from transit_router import BRAMPTON_FEED_URL, MIWAY_FEED_URL, TTC_FEED_URL, TransitRouter
-from worksite_geocoder import TorontoGeocoder
+from worksite_geocoder import TorontoGeocoder, coordinates
 
 
 LOCAL = Path(".local")
@@ -97,8 +97,18 @@ def write_public_commutes(path, overlay):
     })
 
 
+def resolve_destination(value, geocoder):
+    latitude, _, longitude = value.partition(",")
+    point = coordinates(latitude, longitude)
+    if point is not None:
+        return point
+    destination = geocoder.resolve_address(value)
+    if destination is None:
+        raise ValueError("the destination did not match a unique Toronto address")
+    return destination.lat, destination.lng
+
+
 def calculate(jobs, worksites, geocoder, router, destination, include_peel=False):
-    target = (destination.lat, destination.lng)
     routes = {}
     counts = Counter()
     estimates = {}
@@ -112,7 +122,7 @@ def calculate(jobs, worksites, geocoder, router, destination, include_peel=False
             continue
         coordinates = (worksite.lat, worksite.lng)
         if coordinates not in estimates:
-            estimates[coordinates] = router.estimate_minutes(coordinates, target)
+            estimates[coordinates] = router.estimate_minutes(coordinates, destination)
         minutes = estimates[coordinates]
         if minutes is None:
             counts["no transit route"] += 1
@@ -143,16 +153,14 @@ def main():
         parser.error("--departure must be a Toronto local time in HH:MM format")
     address = os.environ.get("COMMUTE_DESTINATION")
     if not address:
-        parser.error("set COMMUTE_DESTINATION to your destination address")
+        parser.error("set COMMUTE_DESTINATION to a Toronto address or latitude,longitude")
 
     try:
         jobs = json.loads(args.jobs.read_text(encoding="utf-8"))
         worksites = load_worksites(args.worksites)
         service_date = args.date or next_weekday(args.departure)
         geocoder = TorontoGeocoder.from_city_data(args.city_cache)
-        destination = geocoder.resolve_address(address)
-        if destination is None:
-            raise ValueError("the destination did not match a unique Toronto address")
+        destination = resolve_destination(address, geocoder)
         feed = args.gtfs or get_feed(LOCAL / "ttc-gtfs.zip")
         regional = tuple(get_feed(LOCAL / filename, url) for filename, url in (
             ("miway-gtfs.zip", MIWAY_FEED_URL), ("brampton-gtfs.zip", BRAMPTON_FEED_URL)

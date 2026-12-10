@@ -32,6 +32,6 @@ Data sources include the [City of Toronto](https://open.toronto.ca/open-data-lic
 2. Set the GitHub Pages source to **GitHub Actions**.
 3. Run the **Toronto job board** workflow to refresh or publish the site.
 
-An optional `COMMUTE_WORKSITE_OVERRIDES` secret holds previously verified worksite hints. Each hint applies only to the recorded revision of its listing.
+`COMMUTE_DESTINATION` accepts a Toronto address or a verified `latitude,longitude` pair. An optional `COMMUTE_WORKSITE_OVERRIDES` secret holds previously verified worksite hints. Each hint applies only to the recorded revision of its listing.
 
 The workflow is scheduled daily at midnight Toronto time. It identifies an edited post by its existing e-Maple ID and a newer update timestamp. Jev votes three times on each new or edited post. Luna extracts the filter fields for posts with at least two yes votes. An approved edit replaces the existing listing, and an edit that no longer advertises a job removes it. The workflow saves and publishes any changes to the public listings and commute estimates.
