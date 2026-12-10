@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="Search and filter Toronto job listings from e-Maple.">
   <title>Toronto Job Board</title>
   <link rel="stylesheet" href="./styles.css">
@@ -11,10 +12,22 @@
 <body>
   <a class="skip-link" href="#results">Skip to listings</a>
   <main class="container">
-    <h1>Toronto Job Board</h1>
+    <header class="masthead">
+      <p class="kicker">Listings from e-Maple</p>
+      <h1>Toronto Job Board</h1>
+      <div class="streetcar" aria-hidden="true">
+        <span class="wire"></span>
+        <span class="pole"></span>
+        <span class="car"></span>
+        <span class="wheel"></span>
+        <span class="wheel"></span>
+      </div>
+      <div class="route" aria-hidden="true"></div>
+    </header>
+
     <form id="filters" class="filters" role="search" aria-label="Filter job listings">
       <label class="search-field" for="search">
-        Search
+        Search listings
         <input id="search" type="search" placeholder="Job, business, or location" autocomplete="off">
       </label>
       <div class="filter-grid">
@@ -62,6 +75,7 @@
             <option value="unconfirmed">Inclusion not confirmed</option>
           </select>
         </label>
+
         <label for="max-transit-minutes" id="transit-filter" hidden>Maximum transit commute
           <select id="max-transit-minutes">
             <option value="">Any duration</option>
@@ -78,7 +92,7 @@
 
     <section id="results" aria-labelledby="results-heading">
       <div class="results-heading">
-        <div>
+        <div class="results-info">
           <h2 id="results-heading">Job listings</h2>
           <p id="result-count" role="status">Loading listings…</p>
           <p id="commute-status" role="status"></p>
@@ -107,9 +121,9 @@
           <thead>
             <tr>
               <th scope="col">Original post</th>
-              <th scope="col" id="business-column" hidden>Business</th>
-              <th scope="col">Location</th>
               <th scope="col" id="transit-column" hidden>Scheduled transit</th>
+              <th scope="col" id="business-column" hidden>Business</th>
+              <th scope="col" class="job-location">Location</th>
               <th scope="col">Pay</th>
               <th scope="col">Employment type</th>
               <th scope="col">Hours and shifts</th>

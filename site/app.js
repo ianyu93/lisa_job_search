@@ -158,11 +158,11 @@ function jobRow(job, hasBusinesses, hasCommutes) {
   const workTypes = job.employment_types.map((value) => labels[value]).filter(Boolean).join(", ");
   const commute = commuteFor(job);
   row.append(title);
-  if (hasBusinesses) row.append(textElement("td", job.business_name || "Not stated"));
-  row.append(textElement("td", commute?.address || job.location || "—"));
   if (hasCommutes) row.append(textElement("td", commute ? `${commute.minutes} min` : "—", "job-transit"));
-  row.append(textElement("td", job.pay || "—"),
-    textElement("td", workTypes || "—"), textElement("td", workHours || "—"),
+  if (hasBusinesses) row.append(textElement("td", job.business_name || "Not stated"));
+  row.append(textElement("td", commute?.address || job.location || "—", "job-location"));
+  row.append(textElement("td", job.pay || "—", "job-pay"),
+    textElement("td", workTypes || "—"), textElement("td", workHours || "—", "job-hours"),
     textElement("td", labels[job.schedule] || "—"), textElement("td", tipText), updated);
   return row;
 }
