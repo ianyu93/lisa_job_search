@@ -1,4 +1,4 @@
-"""Estimate TTC travel time using Toronto's published schedules."""
+"""Estimate transit travel time using published GTA schedules."""
 
 import csv
 from collections import defaultdict
@@ -14,6 +14,10 @@ TTC_FEED_URL = (
     "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/"
     "b811ead4-6eaf-4adb-8408-d389fb5a069c/resource/"
     "c920e221-7a1c-488b-8c5b-6d8cd4e85eaf/download/completegtfs.zip"
+)
+MIWAY_FEED_URL = "https://www.miapp.ca/GTFS/google_transit.zip"
+BRAMPTON_FEED_URL = (
+    "https://www.arcgis.com/sharing/rest/content/items/a355aabd5a8c490186bdce559c9c75fb/data"
 )
 MAX_DURATION = 3 * 60 * 60
 ACCESS_DISTANCE = 900
@@ -68,7 +72,7 @@ def active_services(archive, service_date):
                 elif row["exception_type"] == "2":
                     active.discard(row["service_id"])
     if not active:
-        raise ValueError(f"The TTC feed has no scheduled service for {service_date.isoformat()}.")
+        raise ValueError(f"The GTFS feed has no scheduled service for {service_date.isoformat()}.")
     return active
 
 
@@ -104,9 +108,8 @@ def read_connections(archive, trip_ids, stop_ids, first_departure, last_arrival)
             order, start, departure, _, pickup, _ = first
             _, end, _, arrival, _, drop_off = second
             if arrival < departure:
-                raise ValueError("The TTC feed contains a trip with reversed stop times.")
+                raise ValueError("The GTFS feed contains a trip with reversed stop times.")
             connections.append(Connection(departure, trip, order, start, end, arrival, pickup, drop_off))
-    connections.sort()
     return connections
 
 
@@ -120,27 +123,32 @@ def walk_seconds(distance):
 
 
 class TransitRouter:
-    """Route a single service date and local departure time on the TTC schedule."""
+    """Route a service date and local departure time across one or more GTFS feeds."""
 
-    def __init__(self, gtfs_zip_path, service_date, departure=time(9)):
+    def __init__(self, gtfs_zip_path, service_date, departure=time(9), *, additional_feeds=()):
         self.departure = departure.hour * 3600 + departure.minute * 60 + departure.second
         self.deadline = self.departure + MAX_DURATION
         self.points = []
         self.station_buffers = []
-        with ZipFile(gtfs_zip_path) as archive:
-            active = active_services(archive, service_date)
-            stop_ids = {}
-            for stop in read_rows(archive, "stops"):
-                if stop.get("location_type", "") not in ("", "0") or not stop["stop_lat"] or not stop["stop_lon"]:
-                    continue
-                stop_ids[stop["stop_id"]] = len(self.points)
-                self.points.append(project((float(stop["stop_lat"]), float(stop["stop_lon"]))))
-                self.station_buffers.append(STATION_ACCESS_SECONDS if stop.get("parent_station") else 0)
-            trips = {row["trip_id"]: number for number, row in enumerate(read_rows(archive, "trips"))
-                     if row["service_id"] in active}
-            self.connections = read_connections(archive, trips, stop_ids, self.departure, self.deadline)
+        self.connections = []
+        trip_offset = 0
+        for path in (gtfs_zip_path, *additional_feeds):
+            with ZipFile(path) as archive:
+                active = active_services(archive, service_date)
+                stop_ids = {}
+                for stop in read_rows(archive, "stops"):
+                    if stop.get("location_type", "") not in ("", "0") or not stop["stop_lat"] or not stop["stop_lon"]:
+                        continue
+                    stop_ids[stop["stop_id"]] = len(self.points)
+                    self.points.append(project((float(stop["stop_lat"]), float(stop["stop_lon"]))))
+                    self.station_buffers.append(STATION_ACCESS_SECONDS if stop.get("parent_station") else 0)
+                eligible = (row for row in read_rows(archive, "trips") if row["service_id"] in active)
+                trips = {row["trip_id"]: number for number, row in enumerate(eligible, start=trip_offset)}
+                trip_offset += len(trips)
+                self.connections.extend(read_connections(archive, trips, stop_ids, self.departure, self.deadline))
         if not self.connections:
-            raise ValueError("The TTC feed has no trips in the commute window.")
+            raise ValueError("The GTFS feeds have no trips in the commute window.")
+        self.connections.sort()
 
         self.cells = defaultdict(list)
         active_stops = {c.board for c in self.connections} | {c.alight for c in self.connections}

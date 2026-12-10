@@ -18,7 +18,9 @@ Open `http://localhost:8000`.
 
 The browser reads the file locally. The file contains estimated minutes from each matched worksite to the destination. It omits the destination itself. The default is the next weekday at 5 p.m. Toronto time. Use `--date` and `--departure` to compare a different shift.
 
-The calculator uses Toronto civic addresses and scheduled TTC data. Walking and transfers are estimates. Offers with an ambiguous worksite or no scheduled TTC route have no time. Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-license/).
+The calculator uses Toronto civic addresses and scheduled TTC data. Add `--include-peel` to match explicit civic addresses in Mississauga and Brampton and include MiWay and Brampton Transit schedules. Walking and transfers are estimates. Offers with an ambiguous worksite or no scheduled route have no time.
+
+Data sources include the [City of Toronto](https://open.toronto.ca/open-data-license/), [Peel Region civic addresses](https://data.peelregion.ca/datasets/RegionofPeel::address-points), [MiWay](https://www.mississauga.ca/miway-transit/developer-download/), and [Brampton Transit](https://www.arcgis.com/home/item.html?id=a355aabd5a8c490186bdce559c9c75fb).
 
 ## Refresh the listings on GitHub
 

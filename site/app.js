@@ -149,7 +149,7 @@ function render() {
   if (!hasCommutes) maxTransit.value = "";
   if (commutes && state === "ready") {
     commuteStatus.textContent = hasCommutes
-      ? `Scheduled TTC estimates for ${commutes.day} at ${commutes.departure} Toronto time.`
+      ? `Scheduled transit estimates for ${commutes.day} at ${commutes.departure} Toronto time.`
       : "The commute file has no matches in these listings.";
   }
 

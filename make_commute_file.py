@@ -8,7 +8,8 @@ from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
-from transit_router import TTC_FEED_URL, TransitRouter
+from peel_geocoder import resolve_peel_address
+from transit_router import BRAMPTON_FEED_URL, MIWAY_FEED_URL, TTC_FEED_URL, TransitRouter
 from worksite_geocoder import TorontoGeocoder
 
 
@@ -34,10 +35,16 @@ def load_worksites(path):
     return mapping
 
 
-def resolve_worksite(geocoder, job, source):
+def resolve_worksite(geocoder, job, source, include_peel=False):
     addresses = source.get("work_addresses", [])
+    location = job.get("location")
     if addresses:
-        matches = [geocoder.resolve(address) for address in addresses]
+        matches = []
+        for address in addresses:
+            match = geocoder.resolve_address(address)
+            if match is None and include_peel:
+                match = resolve_peel_address(address, location)
+            matches.append(match)
         if any(match is None for match in matches):
             return None
         if len({(match.lat, match.lng) for match in matches}) != 1:
@@ -45,18 +52,20 @@ def resolve_worksite(geocoder, job, source):
         return matches[0]
     name = source.get("business_name") or job.get("business_name")
     if name:
-        return geocoder.resolve(job.get("location"), business_name=name)
-    return geocoder.resolve_address(job.get("location"))
+        match = geocoder.resolve(location, title=job.get("title"), business_name=name)
+    else:
+        match = geocoder.resolve_address(location)
+    return match or (resolve_peel_address(location) if include_peel else None)
 
 
-def get_feed(path):
+def get_feed(path, url=TTC_FEED_URL):
     if path.is_file() and datetime.now().timestamp() - path.stat().st_mtime < 86400:
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=path.parent, delete=False) as file:
         temp = Path(file.name)
         try:
-            with urlopen(TTC_FEED_URL, timeout=90) as response:
+            with urlopen(url, timeout=90) as response:
                 for block in iter(lambda: response.read(512 * 1024), b""):
                     file.write(block)
             file.flush()
@@ -79,13 +88,13 @@ def write_overlay(path, overlay):
             temp.unlink(missing_ok=True)
 
 
-def calculate(jobs, worksites, geocoder, router, destination):
+def calculate(jobs, worksites, geocoder, router, destination, include_peel=False):
     target = (destination.lat, destination.lng)
     routes = {}
     counts = Counter()
     estimates = {}
     for job in jobs:
-        worksite = resolve_worksite(geocoder, job, worksites.get(job["id"], {}))
+        worksite = resolve_worksite(geocoder, job, worksites.get(job["id"], {}), include_peel)
         if worksite is None:
             counts["unresolved"] += 1
             continue
@@ -98,16 +107,20 @@ def calculate(jobs, worksites, geocoder, router, destination):
             continue
         routes[job["id"]] = {"transit_minutes": minutes, "work_address": worksite.address}
         counts["routed"] += 1
+        if worksite.source == "peel_address_points":
+            counts["Peel"] += 1
     return routes, counts
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Create a private TTC commute file for the job board.")
+    parser = argparse.ArgumentParser(description="Create a private transit commute file for the job board.")
     parser.add_argument("--jobs", type=Path, default=Path("site/jobs.json"))
     parser.add_argument("--worksites", type=Path, default=LOCAL / "worksites.jsonl")
     parser.add_argument("--output", type=Path, default=LOCAL / "commute-times.json")
     parser.add_argument("--gtfs", type=Path, help="Use a local TTC GTFS feed instead of downloading it")
     parser.add_argument("--city-cache", type=Path, default=LOCAL / "city-data")
+    parser.add_argument("--include-peel", action="store_true",
+                        help="Include Peel addresses, MiWay, and Brampton Transit")
     parser.add_argument("--departure", type=time.fromisoformat, default=time(17))
     parser.add_argument("--date", type=date.fromisoformat)
     args = parser.parse_args()
@@ -126,17 +139,21 @@ def main():
         if destination is None:
             raise ValueError("the destination did not match a unique Toronto address")
         feed = args.gtfs or get_feed(LOCAL / "ttc-gtfs.zip")
-        router = TransitRouter(feed, service_date, departure=args.departure)
-        routes, counts = calculate(jobs, worksites, geocoder, router, destination)
+        regional = tuple(get_feed(LOCAL / filename, url) for filename, url in (
+            ("miway-gtfs.zip", MIWAY_FEED_URL), ("brampton-gtfs.zip", BRAMPTON_FEED_URL)
+        )) if args.include_peel else ()
+        router = TransitRouter(feed, service_date, departure=args.departure, additional_feeds=regional)
+        routes, counts = calculate(jobs, worksites, geocoder, router, destination, args.include_peel)
         if not routes:
-            raise ValueError("no offers had a matched worksite and scheduled TTC route")
+            raise ValueError("no offers had a matched worksite and scheduled transit route")
         overlay = {"service_date": service_date.isoformat(),
                    "departure_time": args.departure.isoformat(timespec="minutes"),
+                   "agencies": ["TTC", "MiWay", "Brampton Transit"] if regional else ["TTC"],
                    "routes": routes}
         write_overlay(args.output, overlay)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"Commute calculation failed: {error}\n")
-    print(f"Scheduled TTC estimates saved for {counts['routed']} offers. "
+    print(f"Scheduled transit estimates saved for {counts['routed']} offers, including {counts['Peel']} in Peel. "
           f"{counts['unresolved']} had no unique worksite and {counts['no transit route']} had no route.")
 
 

@@ -39,7 +39,22 @@ STREET_TYPES = set(STREET_ALIASES.values()) - DIRECTIONS | {"WAY", "WALK"}
 SHOP_WORDS = {"RESTAURANT", "CAFE", "SUSHI", "BAR", "BAKERY", "SALON", "DOWNTOWN",
               "TORONTO", "KITCHEN", "MARKET", "SHOP", "CANADA", "COFFEE", "FOOD",
               "SPA", "INC", "LTD", "THE"}
+BUSINESS_SUFFIXES = SHOP_WORDS | {"SPORTS", "GRILL", "LOUNGE", "JAPANESE", "CUISINE", "HOUSE"}
+# Civic addresses from the City's Mall Redevelopment Guide, Scarborough Centre
+# Secondary Plan records, and 2025 Toronto Urban Design Awards jury report.
+VENUES = {
+    ("YORKDALE", "MALL"): "3401 Dufferin St",
+    ("YORKDALE", "SHOPPING", "CENTRE"): "3401 Dufferin St",
+    ("SCARBOROUGH", "TOWN", "CENTRE"): "300 Borough Dr",
+    ("SCARBOROUGH", "TOWN", "CENTER"): "300 Borough Dr",
+    ("THE", "WELL"): "486 Front St W",
+}
+VENUE_QUALIFIERS = {"TORONTO", "ONTARIO", "ON", "FOOD", "COURT", "AT"}
+NON_STREET_HINTS = {("YORK",), ("N", "YORK"), ("NORTH", "YORK"), ("SCARBOROUGH",),
+                    ("DOWNTOWN",), ("W",), ("E",), ("N",), ("S",)}
 NUMBER = re.compile(r"[0-9]+[A-Z]?")
+TOKEN = re.compile(r"[A-Z][A-Z0-9]*|[0-9]+[A-Z]?(?![A-Z0-9])|[0-9]+")
+CIVIC_UNIT = re.compile(r"(?<!\w)([0-9]+)[-‐‑–][A-Z][0-9]+(?=\s+[A-Z])", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -55,11 +70,55 @@ def words(text):
     plain = unicodedata.normalize("NFKD", text or "").upper()
     plain = "".join(char for char in plain if not unicodedata.combining(char))
     plain = re.sub(r"['’]", "", plain)
-    return tuple(re.findall(r"[A-Z]+[0-9]*|[0-9]+[A-Z]?", plain))
+    return tuple(TOKEN.findall(plain))
 
 
 def address_words(text):
-    return tuple(STREET_ALIASES.get(word, word) for word in words(text))
+    text = CIVIC_UNIT.sub(r"\1", unicodedata.normalize("NFKC", text or ""))
+    tokens = words(text)
+    return tuple(
+        word if tokens[index:index + 2] in {("NORTH", "YORK"), ("EAST", "YORK")}
+        else STREET_ALIASES.get(word, word)
+        for index, word in enumerate(tokens)
+    )
+
+
+def civic_key(address):
+    tokens = address_words(address)
+    for index, token in enumerate(tokens):
+        if token in STREET_TYPES and index >= 2:
+            end = index + 1
+            if end < len(tokens) and tokens[end] in DIRECTIONS:
+                end += 1
+            return tokens[:end]
+    return tokens
+
+
+def business_root(name):
+    while name and name[-1] in BUSINESS_SUFFIXES:
+        name = name[:-1]
+    return name if len(name) >= 2 and len("".join(name)) >= 7 else ()
+
+
+def branch_on_street(location, title, point):
+    address = civic_key(point.address)[1:]
+    if not address:
+        return False
+    undirected = address[:-1] if address[-1] in DIRECTIONS else address
+    if undirected[-1] not in STREET_TYPES:
+        return False
+    stem = undirected[:-1]
+    clue = tuple(word for word in address_words(location) if word not in {"TORONTO", "ONTARIO", "ON"})
+    if clue and clue not in NON_STREET_HINTS and clue in {stem, address, undirected}:
+        return True
+    title_clue = address_words(title)
+    return any(
+        title_clue[start:start + len(undirected)] == undirected
+        and (start + len(undirected) == len(title_clue)
+             or title_clue[start + len(undirected)] not in DIRECTIONS
+             or (len(address) > len(undirected) and title_clue[start:start + len(address)] == address))
+        for start in range(len(title_clue) - len(undirected) + 1)
+    )
 
 
 def outside_toronto(text):
@@ -115,8 +174,9 @@ def coordinates(lat, lng):
 class TorontoGeocoder:
     def __init__(self, address_rows, dinesafe_rows=(), licence_rows=()):
         self.addresses = defaultdict(set)
-        self.undirected = defaultdict(set)
+        self.aliases = defaultdict(set)
         self.names = defaultdict(set)
+        self.name_roots = defaultdict(set)
         for row in address_rows:
             try:
                 longitude, latitude = json.loads(row["geometry"])["coordinates"][:2]
@@ -128,8 +188,15 @@ class TorontoGeocoder:
             if point is None or len(key) < 3 or not NUMBER.fullmatch(key[0]):
                 continue
             self.addresses[key].add(Worksite(address, *point, "toronto_address_points"))
-            if key[-1] in DIRECTIONS:
-                self.undirected[key[:-1]].add(key)
+            direction = key[-1] in DIRECTIONS
+            if direction:
+                self.aliases[key[:-1]].add(key)
+            street_type = len(key) - 2 if direction else len(key) - 1
+            if street_type >= 2 and key[street_type] in STREET_TYPES:
+                abbreviated = key[:street_type] + key[street_type + 1:]
+                self.aliases[abbreviated].add(key)
+                if direction:
+                    self.aliases[abbreviated[:-1]].add(key)
         for row in dinesafe_rows:
             self._register_business(row["estName"], row["address"], "toronto_dinesafe",
                                     coordinates(row["latitude"], row["longitude"]))
@@ -152,13 +219,18 @@ class TorontoGeocoder:
             return
         worksite = self.resolve_address(address)
         if worksite:
-            self.names[key].add(replace(worksite, source=source, business_name=name.strip()))
+            worksite = replace(worksite, source=source, business_name=name.strip())
         elif point:
             address_tokens = address_words(address)
             if (len(address_tokens) >= 3 and NUMBER.fullmatch(address_tokens[0])
                     and set(address_tokens) & STREET_TYPES):
                 clean_address = re.sub(r"\s+None(?=\s|$)", "", address, flags=re.IGNORECASE).strip()
-                self.names[key].add(Worksite(clean_address, *point, source, name.strip()))
+                worksite = Worksite(clean_address, *point, source, name.strip())
+        if worksite:
+            self.names[key].add(worksite)
+            root = business_root(key)
+            if root:
+                self.name_roots[root].add(worksite)
 
     def _address_candidates(self, text):
         tokens = address_words(text)
@@ -166,12 +238,12 @@ class TorontoGeocoder:
         for start, token in enumerate(tokens):
             if not NUMBER.fullmatch(token):
                 continue
-            for end in range(min(start + 10, len(tokens)), start + 2, -1):
+            for end in range(min(start + 10, len(tokens)), start + 1, -1):
                 key = tokens[start:end]
                 if end < len(tokens) and tokens[end] in DIRECTIONS:
                     continue
                 exact = self.addresses.get(key)
-                aliases = self.undirected.get(key, ())
+                aliases = self.aliases.get(key, ())
                 if exact or aliases:
                     matches.update(exact or ())
                     for alias in aliases:
@@ -183,6 +255,14 @@ class TorontoGeocoder:
         if not address or outside_toronto(address):
             return None
         return unique_worksite(self._address_candidates(address))
+
+    def venue(self, location):
+        raw = (location or "").replace("モール", " MALL ")
+        if re.search(r"[;/／]|または|いずれか", raw):
+            return None
+        key = tuple(word for word in words(raw) if word not in VENUE_QUALIFIERS)
+        address = VENUES.get(key)
+        return self.resolve_address(address) if address else None
 
     def resolve(self, location, title=None, business_name=None):
         if outside_toronto(location):
@@ -198,7 +278,12 @@ class TorontoGeocoder:
             return None
         names = words(business_name)
         if names:
-            return unique_worksite(self.names.get(names, ()))
+            venue = self.venue(location)
+            if venue:
+                return replace(venue, source="toronto_city_landmark", business_name=business_name)
+            points = self.names.get(names, ()) or self.name_roots.get(business_root(names), ())
+            return (unique_worksite(points)
+                    or unique_worksite(point for point in points if branch_on_street(location, title, point)))
         places = []
         for text in (location, title):
             tokens = words(text)
@@ -221,17 +306,6 @@ def unique_worksite(points):
     if not candidates:
         return None
     first = candidates[0]
-    # Multiple entrances for one address can be close together. Distinct branches are not one worksite.
-    def civic_key(address):
-        tokens = address_words(address)
-        for index, token in enumerate(tokens):
-            if token in STREET_TYPES and index >= 2:
-                end = index + 1
-                if end < len(tokens) and tokens[end] in DIRECTIONS:
-                    end += 1
-                return tokens[:end]
-        return tokens
-
     return first if all(
         civic_key(point.address) == civic_key(first.address)
         and (point.lat - first.lat) ** 2 + ((point.lng - first.lng) * 0.73) ** 2 <= 0.0006 ** 2
