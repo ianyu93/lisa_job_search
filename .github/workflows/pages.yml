@@ -7,12 +7,12 @@ on:
       - 'site/**'
       - '.github/workflows/pages.yml'
   schedule:
-    - cron: '0 0,12 * * *'
+    - cron: '0 0 * * *'
       timezone: America/Toronto
   workflow_dispatch:
     inputs:
       refresh:
-        description: Check e-Maple for new posts before publishing
+        description: Refresh listings and commute estimates before publishing
         type: boolean
         default: true
 
@@ -27,7 +27,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh))
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     permissions:
       contents: write
     outputs:
@@ -41,32 +41,46 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Review new Toronto posts
+      - name: Review new and updated Toronto posts
+        id: listings
+        continue-on-error: true
         env:
           TYPESAFE_JEV_API_KEY: ${{ secrets.TYPESAFE_JEV_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python refresh_jobs.py
-      - name: Save changed listings
+      - name: Recalculate public transit estimates
+        env:
+          COMMUTE_DESTINATION: ${{ secrets.COMMUTE_DESTINATION }}
+          COMMUTE_WORKSITE_OVERRIDES: ${{ secrets.COMMUTE_WORKSITE_OVERRIDES }}
+        run: |
+          umask 077
+          mkdir -p .local
+          printf '%s' "$COMMUTE_WORKSITE_OVERRIDES" > .local/commute-overrides.jsonl
+          python make_commute_file.py --include-peel --worksites .local/commute-overrides.jsonl --public-output site/commute-times.json
+      - name: Save changed listings and commute estimates
         id: commit
         run: |
-          if git diff --quiet -- site/jobs.json; then
+          if git diff --quiet -- site/jobs.json site/commute-times.json; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- site/jobs.json
-          git commit -m 'Refresh Toronto job listings'
+          git add -- site/jobs.json site/commute-times.json
+          git commit -m 'Refresh Toronto job listings and commute estimates'
           git push origin HEAD:main
           echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Report listing refresh failure
+        if: steps.listings.outcome == 'failure'
+        run: exit 1
 
   deploy:
     if: >-
       always() && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && !inputs.refresh) ||
-      (needs.refresh.result == 'success' &&
-      (needs.refresh.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')))
+      needs.refresh.outputs.changed == 'true' ||
+      (needs.refresh.result == 'success' && github.event_name == 'workflow_dispatch'))
     needs: refresh
     runs-on: ubuntu-latest
     timeout-minutes: 10

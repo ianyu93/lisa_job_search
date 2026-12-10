@@ -12,13 +12,13 @@ Open `http://localhost:8000`.
 
 ## Filter and sort by commute time
 
-The board loads published commute estimates automatically. To refresh the website's minutes-only data, run `python3 make_commute_file.py --include-peel --public-output site/commute-times.json` with `COMMUTE_DESTINATION` set locally. Publish the new file with the site.
+The board loads published commute estimates automatically. The nightly GitHub Action calculates them for a 5 p.m. departure on the next weekday and publishes only the travel minutes and the schedule date and time.
 
 To use your own destination or departure time in your browser:
 
 1. Set `COMMUTE_DESTINATION` locally to the destination address.
 2. Run `python3 make_commute_file.py` from the repository root.
-3. Open the job board. Select **Load commute times**, then choose `.local/commute-times.json`.
+3. Open **別の通勤時間データを使う** below the job table and choose `.local/commute-times.json`.
 
 The browser reads the file locally. The file contains estimated minutes from each matched worksite to the destination. It omits the destination itself. The default is the next weekday at 5 p.m. Toronto time. Use `--date` and `--departure` to compare a different shift.
 
@@ -28,8 +28,10 @@ Data sources include the [City of Toronto](https://open.toronto.ca/open-data-lic
 
 ## Refresh the listings on GitHub
 
-1. Add `TYPESAFE_JEV_API_KEY` and `OPENAI_API_KEY` as GitHub Actions repository secrets.
+1. Add `TYPESAFE_JEV_API_KEY`, `OPENAI_API_KEY`, and `COMMUTE_DESTINATION` as GitHub Actions repository secrets.
 2. Set the GitHub Pages source to **GitHub Actions**.
 3. Run the **Toronto job board** workflow to refresh or publish the site.
 
-The workflow checks for new and updated Toronto posts at midnight and noon in Toronto. Jev votes three times per post. Luna extracts the filter fields for posts with at least two yes votes. The workflow commits `site/jobs.json` only when a new or updated offer changes it. The public JSON contains the fields used by the table and links back to the source posts.
+An optional `COMMUTE_WORKSITE_OVERRIDES` secret holds previously verified worksite hints. Each hint applies only to the recorded revision of its listing.
+
+The workflow is scheduled daily at midnight Toronto time. It identifies an edited post by its existing e-Maple ID and a newer update timestamp. Jev votes three times on each new or edited post. Luna extracts the filter fields for posts with at least two yes votes. An approved edit replaces the existing listing, and an edit that no longer advertises a job removes it. The workflow saves and publishes any changes to the public listings and commute estimates.

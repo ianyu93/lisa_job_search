@@ -252,11 +252,16 @@ def refresh(path, explicit_cutoff=None, max_pages=20):
         return fetch(url)
 
     accepted = 0
+    removed = 0
     for post in recent_posts(existing, cutoff, max_pages, fetch_page):
+        post_id = post["id"]
         if is_offer(post):
-            existing[post["id"]] = public_record(post, extract_details(post))
+            existing[post_id] = public_record(post, extract_details(post))
             accepted += 1
-    if accepted:
+        elif post_id in existing:
+            del existing[post_id]
+            removed += 1
+    if accepted or removed:
         output = sorted(existing.values(), key=lambda row: (row["updated_at"], row["id"]), reverse=True)
         path.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
@@ -267,19 +272,22 @@ def refresh(path, explicit_cutoff=None, max_pages=20):
                 os.replace(temp.name, path)
             finally:
                 Path(temp.name).unlink(missing_ok=True)
-    return accepted
+    return accepted, removed
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Publish newly approved Toronto job offers as static JSON.")
+    parser = argparse.ArgumentParser(description="Refresh approved Toronto job offers in the public JSON.")
     parser.add_argument("--output", type=Path, default=ROOT / "site/jobs.json")
     parser.add_argument("--since", type=timestamp, metavar="YYYY-MM-DD HH:MM")
     args = parser.parse_args()
     try:
-        accepted = refresh(args.output, args.since)
+        accepted, removed = refresh(args.output, args.since)
     except (KeyError, TypeError, ValueError, OSError, RuntimeError) as error:
         parser.exit(1, f"Refresh failed: {error}\n")
-    print(f"Updated {accepted} approved offers." if accepted else "No eligible updates. JSON unchanged.")
+    if accepted or removed:
+        print(f"Updated {accepted} approved offers and removed {removed} that no longer qualify.")
+    else:
+        print("No eligible updates. JSON unchanged.")
 
 
 if __name__ == "__main__":

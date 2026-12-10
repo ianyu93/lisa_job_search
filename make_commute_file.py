@@ -103,7 +103,10 @@ def calculate(jobs, worksites, geocoder, router, destination, include_peel=False
     counts = Counter()
     estimates = {}
     for job in jobs:
-        worksite = resolve_worksite(geocoder, job, worksites.get(job["id"], {}), include_peel)
+        source = worksites.get(job["id"], {})
+        if source.get("updated_at", job.get("updated_at")) != job.get("updated_at"):
+            source = {}
+        worksite = resolve_worksite(geocoder, job, source, include_peel)
         if worksite is None:
             counts["unresolved"] += 1
             continue
@@ -156,7 +159,7 @@ def main():
         )) if args.include_peel else ()
         router = TransitRouter(feed, service_date, departure=args.departure, additional_feeds=regional)
         routes, counts = calculate(jobs, worksites, geocoder, router, destination, args.include_peel)
-        if not routes:
+        if jobs and not routes:
             raise ValueError("no offers had a matched worksite and scheduled transit route")
         overlay = {"service_date": service_date.isoformat(),
                    "departure_time": args.departure.isoformat(timespec="minutes"),
