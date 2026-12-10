@@ -32,6 +32,7 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      listings: ${{ steps.listings.outcome }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -70,17 +71,13 @@ jobs:
           git commit -m 'Refresh Toronto job listings and commute estimates'
           git push origin HEAD:main
           echo 'changed=true' >> "$GITHUB_OUTPUT"
-      - name: Report listing refresh failure
-        if: steps.listings.outcome == 'failure'
-        run: exit 1
-
   deploy:
     if: >-
       always() && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && !inputs.refresh) ||
-      needs.refresh.outputs.changed == 'true' ||
-      (needs.refresh.result == 'success' && github.event_name == 'workflow_dispatch'))
+      (needs.refresh.result == 'success' &&
+      (needs.refresh.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')))
     needs: refresh
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -102,3 +99,13 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v4
         id: publish
+
+  report-listing-failure:
+    if: ${{ !cancelled() && needs.refresh.outputs.listings == 'failure' }}
+    needs: [refresh, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the unsuccessful listing refresh
+        run: |
+          echo '::error::Listing refresh failed. See the Review new and updated Toronto posts step for details.'
+          exit 1

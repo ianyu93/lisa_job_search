@@ -3,11 +3,11 @@
 from collections import defaultdict
 import csv
 from dataclasses import dataclass, replace
+from io import TextIOWrapper
 import json
 import math
 from pathlib import Path
 import re
-import shutil
 from tempfile import NamedTemporaryFile
 import time
 import unicodedata
@@ -16,10 +16,14 @@ from urllib.request import urlopen
 
 
 CKAN = "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/"
-ADDRESS_DATA = ("0b3756af-9caf-4f0f-ac28-9c6617adede4", "ADDRESS_FULL,geometry")
-DINESAFE_DATA = ("75dbb3ff-8281-4f03-9de2-bd1214761302",
+ADDRESS_DATA = (
+    "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/abedd8bc-e3dd-4d45-8e69-79165a76e4fa"
+    "/resource/64d4e54b-738f-4cd9-a9e7-8050fac8a52f/download/address-points-4326.csv",
+    "ADDRESS_FULL,geometry",
+)
+DINESAFE_DATA = (CKAN + "75dbb3ff-8281-4f03-9de2-bd1214761302",
                  "estName,address,latitude,longitude")
-LICENCE_DATA = ("169e90ba-3ae0-43dd-8b2f-919e87002f50",
+LICENCE_DATA = (CKAN + "169e90ba-3ae0-43dd-8b2f-919e87002f50",
                 "Operating Name,Licence Address Line 1,Cancel Date")
 CACHE_SECONDS = 7 * 24 * 60 * 60
 STREET_ALIASES = {
@@ -132,23 +136,33 @@ def outside_toronto(text):
     return False
 
 
-def city_csv(cache_dir, filename, data):
+def city_csv(cache_dir, filename, data, minimum_rows=1):
     path = cache_dir / filename
     if path.is_file() and time.time() - path.stat().st_mtime < CACHE_SECONDS:
         return path
-    resource, fields = data
-    url = CKAN + resource + "?" + urlencode({"format": "csv", "fields": fields})
+    url, fields = data
+    if url.startswith(CKAN):
+        url += "?" + urlencode({"format": "csv", "fields": fields})
+    columns = fields.split(",")
     cache_dir.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
-        with NamedTemporaryFile(dir=cache_dir, delete=False) as handle:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=cache_dir, delete=False) as handle:
             temporary = Path(handle.name)
+            writer = csv.DictWriter(handle, fieldnames=columns)
+            writer.writeheader()
+            count = 0
             with urlopen(url, timeout=90) as response:
-                shutil.copyfileobj(response, handle)
-        with temporary.open(encoding="utf-8-sig", newline="") as handle:
-            reader = csv.DictReader(handle)
-            if not set(fields.split(",")).issubset(reader.fieldnames or ()) or next(reader, None) is None:
-                raise ValueError(f"Unexpected Toronto Open Data schema: {filename}")
+                reader = csv.DictReader(TextIOWrapper(response, encoding="utf-8-sig", newline=""))
+                if not set(columns).issubset(reader.fieldnames or ()):
+                    raise ValueError(f"Unexpected Toronto Open Data schema: {filename}")
+                for row in reader:
+                    if any(row[column] is None for column in columns):
+                        raise ValueError(f"Incomplete Toronto Open Data row: {filename}")
+                    writer.writerow({column: row[column] for column in columns})
+                    count += 1
+            if count < minimum_rows:
+                raise ValueError(f"Incomplete Toronto Open Data resource: {filename}")
         temporary.replace(path)
     finally:
         if temporary is not None:
@@ -208,7 +222,7 @@ class TorontoGeocoder:
     @classmethod
     def from_city_data(cls, cache_dir):
         cache_dir = Path(cache_dir)
-        address_file = city_csv(cache_dir, "toronto-address-points.csv", ADDRESS_DATA)
+        address_file = city_csv(cache_dir, "toronto-address-points.csv", ADDRESS_DATA, minimum_rows=500_000)
         dinesafe_file = city_csv(cache_dir, "toronto-dinesafe.csv", DINESAFE_DATA)
         licence_file = city_csv(cache_dir, "toronto-business-licences.csv", LICENCE_DATA)
         return cls(csv_rows(address_file), csv_rows(dinesafe_file), csv_rows(licence_file))
