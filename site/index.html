@@ -124,9 +124,6 @@
               </optgroup>
             </select>
           </label>
-          <input id="commute-file" class="visually-hidden" type="file" accept=".json,application/json">
-          <label for="commute-file" class="button-subtle file-label">通勤時間ファイルを読み込む</label>
-          <button type="button" id="remove-commutes" class="button-subtle" hidden>読み込んだ通勤時間を解除</button>
           <button type="reset" form="filters" id="clear-filters" class="button-subtle" hidden>絞り込みを解除</button>
         </div>
       </div>
@@ -139,12 +136,12 @@
               <th scope="col" id="transit-column" hidden>通勤時間の目安</th>
               <th scope="col" id="business-column" hidden>店名・会社名</th>
               <th scope="col" class="job-location">勤務地</th>
-              <th scope="col">給与</th>
-              <th scope="col">雇用形態</th>
+              <th scope="col" class="job-pay">給与</th>
+              <th scope="col" class="job-employment">雇用形態</th>
               <th scope="col">勤務時間・曜日</th>
-              <th scope="col">シフト形態</th>
-              <th scope="col">チップ</th>
-              <th scope="col">更新日</th>
+              <th scope="col" class="job-schedule">シフト形態</th>
+              <th scope="col" class="job-tips">チップ</th>
+              <th scope="col" class="job-date">更新日</th>
             </tr>
           </thead>
           <tbody id="job-list" aria-busy="true"></tbody>
@@ -152,6 +149,13 @@
       </div>
       <div class="more"><button type="button" id="load-more" class="button-primary" hidden>さらに表示</button></div>
     </section>
+    <details class="commute-settings">
+      <summary>別の通勤時間データを使う</summary>
+      <p>通常はこの掲示板の通勤時間を表示します。別の行き先を使う場合は、ご自身の通勤時間ファイルを選べます。</p>
+      <input id="commute-file" class="visually-hidden" type="file" accept=".json,application/json">
+      <label for="commute-file" class="button-subtle file-label">通勤時間ファイルを読み込む</label>
+      <button type="button" id="remove-commutes" class="button-subtle" hidden>掲示板の通勤時間に戻す</button>
+    </details>
   </main>
 </body>
 </html>

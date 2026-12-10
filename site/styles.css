@@ -185,12 +185,16 @@ h2 { margin: 0; font: 900 1.3rem/1.1 var(--round); color: var(--ink); }
 /* ---------- Table ---------- */
 .table-wrap {
   overflow: auto;
+  scrollbar-gutter: stable;
   max-height: min(78vh, 760px);
   background: var(--card);
   border: 2px solid var(--ink); border-radius: 16px;
   box-shadow: 4px 4px 0 var(--peach);
 }
-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+table {
+  width: 100%; min-width: 76rem; table-layout: fixed;
+  border-collapse: separate; border-spacing: 0; font-size: .9rem;
+}
 thead th {
   position: sticky; top: 0; z-index: 2;
   padding: 10px 12px;
@@ -199,8 +203,15 @@ thead th {
   font: 800 .74rem/1.2 var(--sans); letter-spacing: .03em;
   text-align: left; vertical-align: bottom;
 }
-thead th:first-child { left: 0; z-index: 4; padding-left: 36px; }
-thead th#transit-column { background: var(--mint); color: var(--ink); }
+thead th:first-child { width: 12rem; left: 0; z-index: 4; padding-left: 36px; }
+#transit-column { width: 6.5rem; background: var(--mint); color: var(--ink); }
+#business-column { width: 7rem; }
+thead .job-location { width: 8.75rem; }
+thead .job-pay { width: 7.5rem; }
+thead .job-employment { width: 7rem; }
+thead .job-schedule { width: 5.75rem; }
+thead .job-tips { width: 5rem; }
+thead .job-date { width: 7.5rem; }
 
 tbody :is(th, td) {
   text-align: left;
@@ -208,15 +219,12 @@ tbody :is(th, td) {
   background: var(--card);
   border-bottom: 1px dashed rgba(74, 15, 46, .35);
   vertical-align: top;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 tbody tr:last-child :is(th, td) { border-bottom: 0; }
 tbody tr:is(:hover, :focus-within) :is(th, td) { background: var(--peach-soft); }
 
-.job-title { min-width: 200px; }
-td.job-location { min-width: 140px; }
-td.job-pay { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 120px; }
-td.job-hours { min-width: 150px; }
+td.job-pay { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Title cell: a stop on the route line */
 .job-title {
@@ -248,7 +256,6 @@ tbody tr:last-child .job-title::after { background: var(--mint); }
 
 /* Scheduled transit: the headline number */
 td.job-transit {
-  min-width: 104px;
   color: var(--ink);
   font: 900 1.15rem/1.15 var(--round);
   font-variant-numeric: tabular-nums;
@@ -262,6 +269,9 @@ td.job-date { color: var(--muted); font-variant-numeric: tabular-nums; white-spa
 
 .more { display: flex; justify-content: center; margin-top: 14px; }
 .more:has(button[hidden]) { display: none; }
+.commute-settings { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+.commute-settings summary { cursor: pointer; }
+.commute-settings p { margin-block: 8px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
@@ -285,15 +295,20 @@ td.job-date { color: var(--muted); font-variant-numeric: tabular-nums; white-spa
   .results-sort { flex: 1 1 160px; }
   .results-sort select { flex: 1; min-width: 0; }
 
-  .table-wrap { max-height: none; border-radius: 14px; box-shadow: 3px 3px 0 var(--peach); }
-  table { min-width: 900px; font-size: .88rem; }
+  .table-wrap { max-height: none; scrollbar-gutter: auto; border-radius: 14px; box-shadow: 3px 3px 0 var(--peach); }
+  table { min-width: 66rem; font-size: .88rem; }
   thead th, tbody :is(th, td) { padding: 8px 9px; }
-  thead th:first-child, .job-title { width: 134px; min-width: 134px; max-width: 134px; }
+  thead th:first-child { width: 134px; }
   .job-title, thead th:first-child { padding-left: 30px; }
   .job-title::before { left: 11px; }
   .job-title::after { left: 5px; }
-  .job-location { width: 108px; min-width: 108px; max-width: 108px; }
-  td.job-transit, thead th#transit-column { width: 92px; min-width: 92px; padding-left: 7px; padding-right: 7px; }
+  #business-column, thead .job-pay { width: 6rem; }
+  thead .job-location { width: 108px; }
+  thead .job-employment { width: 5.75rem; }
+  thead .job-schedule { width: 5rem; }
+  thead .job-tips { width: 4.5rem; }
+  #transit-column { width: 92px; }
+  td.job-transit, #transit-column { padding-left: 7px; padding-right: 7px; }
   td.job-transit { font-size: 1.05rem; }
   .job-title a { font-size: .95rem; }
 }

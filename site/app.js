@@ -268,9 +268,13 @@ filters.addEventListener("input", (event) => {
   render();
 });
 filters.addEventListener("click", (event) => {
-  const { recentDays } = event.target.dataset;
-  if (!recentDays) return;
-  setRecentDates(Number(recentDays));
+  const preset = event.target.closest("[data-recent-days]");
+  if (!preset) return;
+  if (preset.getAttribute("aria-pressed") === "true") {
+    dateFrom.value = dateTo.value = "";
+  } else {
+    setRecentDates(Number(preset.dataset.recentDays));
+  }
   shown = pageSize;
   render();
 });
