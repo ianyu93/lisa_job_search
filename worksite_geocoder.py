@@ -193,7 +193,13 @@ class TorontoGeocoder:
         self.name_roots = defaultdict(set)
         for row in address_rows:
             try:
-                longitude, latitude = json.loads(row["geometry"])["coordinates"][:2]
+                geometry = json.loads(row["geometry"])
+                points = geometry["coordinates"]
+                if geometry.get("type") == "MultiPoint":
+                    if len(points) != 1:
+                        continue
+                    points = points[0]
+                longitude, latitude = points[:2]
             except (TypeError, ValueError, KeyError):
                 continue
             point = coordinates(latitude, longitude)
@@ -225,7 +231,10 @@ class TorontoGeocoder:
         address_file = city_csv(cache_dir, "toronto-address-points.csv", ADDRESS_DATA, minimum_rows=500_000)
         dinesafe_file = city_csv(cache_dir, "toronto-dinesafe.csv", DINESAFE_DATA)
         licence_file = city_csv(cache_dir, "toronto-business-licences.csv", LICENCE_DATA)
-        return cls(csv_rows(address_file), csv_rows(dinesafe_file), csv_rows(licence_file))
+        geocoder = cls(csv_rows(address_file), csv_rows(dinesafe_file), csv_rows(licence_file))
+        if not geocoder.addresses:
+            raise ValueError("Toronto Open Data has no usable civic address coordinates")
+        return geocoder
 
     def _register_business(self, name, address, source, point=None):
         key = words(name)
