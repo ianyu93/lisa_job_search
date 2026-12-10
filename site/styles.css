@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light;
+  --background: #f3f3ec;
+  --surface: #fffefa;
+  --text: #182724;
+  --muted: #52635d;
+  --accent: #145c48;
+  --accent-dark: #133a30;
+  --line: #d2dbd2;
+  --focus: #aa451d;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+a { color: var(--accent); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: .14em; }
+button, select, input { font: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.container {
+  width: min(100% - 3rem, 83rem);
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+
+.skip-link {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  padding: .6rem .85rem;
+  background: var(--surface);
+  z-index: 2;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.1fr) 5fr;
+  align-items: end;
+  gap: .9rem;
+  margin-block: 1rem 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.filters label {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.filters input, .filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .45rem .54rem;
+  border: 1px solid #9caf9f;
+  border-radius: .4rem;
+  color: var(--text);
+  background: #f8f9f4;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.results-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .6rem;
+}
+
+.results-heading h2 { font-size: 1.15rem; letter-spacing: -.02em; }
+.results-heading p { color: var(--muted); font-size: .9rem; }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+
+table {
+  width: 100%;
+  min-width: 64rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .89rem;
+  line-height: 1.4;
+}
+
+thead { background: #e1ebe0; }
+th, td { padding: .72rem .65rem; vertical-align: top; }
+thead th { font-weight: 680; color: var(--accent-dark); }
+tbody tr { border-top: 1px solid var(--line); }
+tbody tr:nth-child(even) { background: #f8f9f4; }
+tbody tr:focus-within, tbody tr:focus { background: #edf3e9; }
+td { overflow-wrap: anywhere; }
+.job-title { width: 24%; font-weight: 620; overflow-wrap: anywhere; }
+.job-date { white-space: nowrap; color: var(--muted); }
+
+.button-subtle, .button-primary {
+  border-radius: .4rem;
+  min-height: 2.75rem;
+  padding: .4rem .8rem;
+  font-weight: 650;
+  font-size: .9rem;
+}
+
+.button-subtle { color: var(--accent); border: 1px solid #9caf9f; background: var(--surface); }
+.button-subtle:hover { background: #e4eee5; }
+.button-primary { color: #fffefa; border: 1px solid var(--accent); background: var(--accent); }
+.button-primary:hover { background: var(--accent-dark); }
+
+.empty {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.more { margin-top: .85rem; text-align: center; }
+
+@media (max-width: 75rem) {
+  .filters { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 54rem) {
+  .filter-grid { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+}
+
+@media (max-width: 36rem) {
+  .container { width: calc(100% - 1.5rem); padding-block: 1.3rem 2.25rem; }
+  .filters { padding: .75rem; }
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job-title { width: 21%; }
+}

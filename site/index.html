@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and filter Toronto job listings from e-Maple.">
+  <title>Toronto Job Board</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to listings</a>
+  <main class="container">
+    <h1>Toronto Job Board</h1>
+    <form id="filters" class="filters" role="search" aria-label="Filter job listings">
+      <label class="search-field" for="search">
+        Search
+        <input id="search" type="search" placeholder="Job title, location, or keyword" autocomplete="off">
+      </label>
+      <div class="filter-grid">
+        <label for="employment">Employment type
+          <select id="employment">
+            <option value="">Any employment type</option>
+            <option value="full_time">Full-time</option>
+            <option value="part_time">Part-time</option>
+            <option value="casual_on_call">Casual or on-call</option>
+            <option value="unknown">Not stated</option>
+          </select>
+        </label>
+        <label for="shift">Time of day
+          <select id="shift">
+            <option value="">Any time of day</option>
+            <option value="daytime">Daytime</option>
+            <option value="evening">Evening</option>
+            <option value="overnight">Overnight</option>
+            <option value="night_unspecified">Night, hours unspecified</option>
+            <option value="unknown">Not stated</option>
+          </select>
+        </label>
+        <label for="schedule">Schedule
+          <select id="schedule">
+            <option value="">Any schedule</option>
+            <option value="fixed">Fixed</option>
+            <option value="rotating">Rotating</option>
+            <option value="flexible_by_agreement">Flexible by agreement</option>
+            <option value="on_call">On-call</option>
+            <option value="not_stated">Not stated</option>
+          </select>
+        </label>
+        <label for="tips">Tips offered
+          <select id="tips">
+            <option value="">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Not stated</option>
+          </select>
+        </label>
+        <label for="tip-inclusion">Tips in quoted pay
+          <select id="tip-inclusion">
+            <option value="">Any</option>
+            <option value="yes">Included</option>
+            <option value="unconfirmed">Inclusion not confirmed</option>
+          </select>
+        </label>
+      </div>
+    </form>
+
+    <section id="results" aria-labelledby="results-heading">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-heading">Job listings</h2>
+          <p id="result-count" role="status">Loading listings…</p>
+        </div>
+        <button type="reset" form="filters" id="clear-filters" class="button-subtle" hidden>Clear filters</button>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+      <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Scrollable job listings">
+        <table aria-labelledby="results-heading">
+          <thead>
+            <tr>
+              <th scope="col">Original post</th>
+              <th scope="col">Location</th>
+              <th scope="col">Pay</th>
+              <th scope="col">Employment type</th>
+              <th scope="col">Hours and shifts</th>
+              <th scope="col">Schedule</th>
+              <th scope="col">Tips</th>
+              <th scope="col">Updated</th>
+            </tr>
+          </thead>
+          <tbody id="job-list" aria-busy="true"></tbody>
+        </table>
+      </div>
+      <div class="more"><button type="button" id="load-more" class="button-primary" hidden>Show more jobs</button></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string"
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pay": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "employment_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "full_time",
+          "part_time",
+          "casual_on_call"
+        ]
+      }
+    },
+    "with_tips": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_periods": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "daytime",
+          "evening",
+          "overnight",
+          "night_unspecified"
+        ]
+      }
+    },
+    "schedule": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "rotating",
+        "flexible_by_agreement",
+        "on_call",
+        "not_stated"
+      ]
+    },
+    "hours_and_days": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pay_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "employment_types_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "with_tips_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shift_periods_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schedule_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hours_and_days_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tips_included_in_pay": {
+      "type": "boolean"
+    },
+    "tips_included_in_pay_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "post_id",
+    "location",
+    "pay",
+    "employment_types",
+    "with_tips",
+    "shift_periods",
+    "schedule",
+    "hours_and_days",
+    "location_evidence",
+    "pay_evidence",
+    "employment_types_evidence",
+    "with_tips_evidence",
+    "shift_periods_evidence",
+    "schedule_evidence",
+    "hours_and_days_evidence",
+    "tips_included_in_pay",
+    "tips_included_in_pay_evidence"
+  ],
+  "additionalProperties": false
+}
