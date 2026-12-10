@@ -10,7 +10,11 @@ python3 -m http.server 8000 --directory site
 
 Open `http://localhost:8000`.
 
-## Filter by a private commute time
+## Filter and sort by commute time
+
+The board loads published commute estimates automatically. To refresh the website's minutes-only data, run `python3 make_commute_file.py --include-peel --public-output site/commute-times.json` with `COMMUTE_DESTINATION` set locally. Publish the new file with the site.
+
+To use your own destination or departure time in your browser:
 
 1. Set `COMMUTE_DESTINATION` locally to the destination address.
 2. Run `python3 make_commute_file.py` from the repository root.

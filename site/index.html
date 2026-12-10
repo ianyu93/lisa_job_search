@@ -21,7 +21,7 @@
         <label for="employment">Employment type
           <select id="employment">
             <option value="">Any employment type</option>
-            <option value="full_time">Full-time</option>
+            <option value="full_time" selected>Full-time</option>
             <option value="part_time">Part-time</option>
             <option value="casual_on_call">Casual or on-call</option>
             <option value="unknown">Not stated</option>
@@ -30,7 +30,7 @@
         <label for="shift">Time of day
           <select id="shift">
             <option value="">Any time of day</option>
-            <option value="daytime">Daytime</option>
+            <option value="daytime" selected>Daytime</option>
             <option value="evening">Evening</option>
             <option value="overnight">Overnight</option>
             <option value="night_unspecified">Night, hours unspecified</option>
@@ -84,6 +84,17 @@
           <p id="commute-status" role="status"></p>
         </div>
         <div class="results-actions">
+          <label for="sort-order" class="results-sort">Sort by
+            <select id="sort-order">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Job title A–Z</option>
+              <optgroup id="commute-sort-options" label="Scheduled transit" hidden disabled>
+                <option value="commute-shortest">Shortest commute</option>
+                <option value="commute-longest">Longest commute</option>
+              </optgroup>
+            </select>
+          </label>
           <input id="commute-file" class="visually-hidden" type="file" accept=".json,application/json">
           <label for="commute-file" class="button-subtle file-label">Load commute times</label>
           <button type="button" id="remove-commutes" class="button-subtle" hidden>Remove times</button>

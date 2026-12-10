@@ -88,6 +88,15 @@ def write_overlay(path, overlay):
             temp.unlink(missing_ok=True)
 
 
+def write_public_commutes(path, overlay):
+    write_overlay(path, {
+        "service_date": overlay["service_date"],
+        "departure_time": overlay["departure_time"],
+        "routes": {post_id: {"transit_minutes": route["transit_minutes"]}
+                   for post_id, route in overlay["routes"].items()},
+    })
+
+
 def calculate(jobs, worksites, geocoder, router, destination, include_peel=False):
     target = (destination.lat, destination.lng)
     routes = {}
@@ -117,6 +126,7 @@ def main():
     parser.add_argument("--jobs", type=Path, default=Path("site/jobs.json"))
     parser.add_argument("--worksites", type=Path, default=LOCAL / "worksites.jsonl")
     parser.add_argument("--output", type=Path, default=LOCAL / "commute-times.json")
+    parser.add_argument("--public-output", type=Path, help="Also save a minutes-only file for the website")
     parser.add_argument("--gtfs", type=Path, help="Use a local TTC GTFS feed instead of downloading it")
     parser.add_argument("--city-cache", type=Path, default=LOCAL / "city-data")
     parser.add_argument("--include-peel", action="store_true",
@@ -124,6 +134,8 @@ def main():
     parser.add_argument("--departure", type=time.fromisoformat, default=time(17))
     parser.add_argument("--date", type=date.fromisoformat)
     args = parser.parse_args()
+    if args.public_output and args.public_output.resolve() == args.output.resolve():
+        parser.error("--public-output and --output must be different files")
     if args.departure.tzinfo is not None or args.departure.second or args.departure.microsecond:
         parser.error("--departure must be a Toronto local time in HH:MM format")
     address = os.environ.get("COMMUTE_DESTINATION")
@@ -151,6 +163,8 @@ def main():
                    "agencies": ["TTC", "MiWay", "Brampton Transit"] if regional else ["TTC"],
                    "routes": routes}
         write_overlay(args.output, overlay)
+        if args.public_output:
+            write_public_commutes(args.public_output, overlay)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"Commute calculation failed: {error}\n")
     print(f"Scheduled transit estimates saved for {counts['routed']} offers, including {counts['Peel']} in Peel. "

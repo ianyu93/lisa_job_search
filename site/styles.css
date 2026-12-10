@@ -98,7 +98,18 @@ h1 {
 .results-heading h2 { font-size: 1.15rem; letter-spacing: -.02em; }
 .results-heading p { color: var(--muted); font-size: .9rem; }
 
-.results-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; }
+.results-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .45rem; }
+.results-sort { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; font-weight: 650; }
+.results-sort select {
+  min-height: 2.75rem;
+  padding: .4rem .55rem;
+  border: 1px solid #9caf9f;
+  border-radius: .4rem;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 1rem;
+  font-weight: 400;
+}
 
 .visually-hidden {
   position: absolute;
@@ -171,6 +182,8 @@ td { overflow-wrap: anywhere; }
 
 @media (max-width: 36rem) {
   .container { width: calc(100% - 1.5rem); padding-block: 1.3rem 2.25rem; }
+  .results-heading { align-items: start; flex-direction: column; }
+  .results-actions { justify-content: flex-start; }
   .filters { padding: .75rem; }
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .job-title { width: 21%; }

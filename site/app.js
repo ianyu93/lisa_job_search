@@ -32,12 +32,18 @@ const count = document.querySelector("#result-count");
 const empty = document.querySelector("#empty");
 const clear = document.querySelector("#clear-filters");
 const more = document.querySelector("#load-more");
+const sortOrder = document.querySelector("#sort-order");
+const commuteSortOptions = document.querySelector("#commute-sort-options");
+const filterFields = [search, employment, shift, schedule, tips, tipInclusion, maxTransit];
 const dateFormatter = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "UTC" });
+const titleCollator = new Intl.Collator("en-CA", { numeric: true, sensitivity: "base" });
 
 let jobs = [];
 let shown = pageSize;
 let state = "loading";
-let commutes = null;
+let publishedCommutes = null;
+let privateCommutes = null;
+let manualSort = false;
 let fileVersion = 0;
 
 function normalize(value) {
@@ -77,7 +83,7 @@ function tipsMatch(value, selected) {
   return true;
 }
 
-function parseCommutes(payload) {
+function parseCommutes(payload, includeAddresses = false) {
   const day = displayDate(payload?.service_date);
   const departure = payload?.departure_time;
   const records = payload?.routes;
@@ -91,7 +97,7 @@ function parseCommutes(payload) {
   for (const [id, record] of Object.entries(records)) {
     const minutes = record?.transit_minutes;
     if (!/^\d+$/.test(id) || !Number.isSafeInteger(minutes) || minutes < 0) continue;
-    const address = typeof record.work_address === "string" ? record.work_address.trim() : "";
+    const address = includeAddresses && typeof record.work_address === "string" ? record.work_address.trim() : "";
     routes.set(id, { minutes, address });
   }
   if (routes.size === 0) throw new Error("No valid commute estimates");
@@ -99,8 +105,29 @@ function parseCommutes(payload) {
 }
 
 function commuteFor(job) {
-  return commutes?.routes.get(String(job.id));
+  return (privateCommutes ?? publishedCommutes)?.routes.get(String(job.id));
 }
+
+function compareKnown(first, second, compare) {
+  if (first == null) return second == null ? 0 : 1;
+  if (second == null) return -1;
+  return compare(first, second);
+}
+
+function byNewest(first, second) {
+  return compareKnown(first.updated_at, second.updated_at, (left, right) => right.localeCompare(left));
+}
+
+const sortModes = {
+  newest: byNewest,
+  oldest: (first, second) => compareKnown(first.updated_at, second.updated_at,
+    (left, right) => left.localeCompare(right)),
+  title: (first, second) => compareKnown(first.sortTitle, second.sortTitle, titleCollator.compare),
+  "commute-shortest": (first, second) => compareKnown(commuteFor(first)?.minutes, commuteFor(second)?.minutes,
+    (left, right) => left - right),
+  "commute-longest": (first, second) => compareKnown(commuteFor(first)?.minutes, commuteFor(second)?.minutes,
+    (left, right) => right - left),
+};
 
 function jobRow(job, hasBusinesses, hasCommutes) {
   const row = textElement("tr");
@@ -145,16 +172,22 @@ function render() {
   const hasCommutes = jobs.some((job) => commuteFor(job));
   businessColumn.hidden = !hasBusinesses;
   transitColumn.hidden = transitFilter.hidden = !hasCommutes;
+  commuteSortOptions.hidden = commuteSortOptions.disabled = !hasCommutes;
   tableWrap.classList.toggle("has-commutes", hasCommutes);
-  if (!hasCommutes) maxTransit.value = "";
+  if (!hasCommutes) {
+    maxTransit.value = "";
+    if (sortOrder.value.startsWith("commute-")) manualSort = false;
+  }
+  if (!manualSort) sortOrder.value = hasCommutes ? "commute-shortest" : "newest";
+
+  const commutes = privateCommutes ?? publishedCommutes;
   if (commutes && state === "ready") {
     commuteStatus.textContent = hasCommutes
       ? `Scheduled transit estimates for ${commutes.day} at ${commutes.departure} Toronto time.`
       : "The commute file has no matches in these listings.";
   }
 
-  const selections = [search, employment, shift, schedule, tips, tipInclusion, maxTransit];
-  clear.hidden = state !== "ready" || selections.every((field) => !field.value);
+  clear.hidden = state !== "ready" || filterFields.every((field) => !field.value);
   if (state !== "ready") return;
 
   const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
@@ -171,6 +204,8 @@ function render() {
       (maximum === null || (commute && commute.minutes <= maximum));
   });
 
+  const compare = sortModes[sortOrder.value] ?? byNewest;
+  matches.sort((first, second) => compare(first, second) || byNewest(first, second));
   list.replaceChildren(...matches.slice(0, shown).map((job) => jobRow(job, hasBusinesses, hasCommutes)));
   tableWrap.hidden = matches.length === 0;
   more.hidden = matches.length <= shown;
@@ -188,21 +223,26 @@ filters.addEventListener("input", () => {
   shown = pageSize;
   render();
 });
-filters.addEventListener("reset", () => {
+filters.addEventListener("reset", (event) => {
+  event.preventDefault();
+  for (const field of filterFields) field.value = "";
   shown = pageSize;
-  requestAnimationFrame(() => {
-    render();
-    search.focus();
-  });
+  render();
+  search.focus();
+});
+sortOrder.addEventListener("change", () => {
+  manualSort = true;
+  shown = pageSize;
+  render();
 });
 commuteFile.addEventListener("change", async () => {
   const file = commuteFile.files[0];
   if (!file) return;
   const version = ++fileVersion;
   try {
-    const loaded = parseCommutes(JSON.parse(await file.text()));
+    const loaded = parseCommutes(JSON.parse(await file.text()), true);
     if (version !== fileVersion) return;
-    commutes = loaded;
+    privateCommutes = loaded;
     removeCommutes.hidden = false;
     shown = pageSize;
     render();
@@ -215,7 +255,7 @@ commuteFile.addEventListener("change", async () => {
 removeCommutes.addEventListener("click", () => {
   fileVersion += 1;
   commuteFile.value = "";
-  commutes = null;
+  privateCommutes = null;
   commuteStatus.textContent = "";
   removeCommutes.hidden = true;
   shown = pageSize;
@@ -233,18 +273,30 @@ more.addEventListener("click", () => {
   }
 });
 
+async function loadPublishedCommutes() {
+  try {
+    const response = await fetch("./commute-times.json");
+    return response.ok ? parseCommutes(await response.json()) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function loadJobs() {
   try {
-    const response = await fetch("./jobs.json");
+    const [response, estimates] = await Promise.all([fetch("./jobs.json"), loadPublishedCommutes()]);
     if (!response.ok) throw new Error(`Listings request returned ${response.status}`);
     const payload = await response.json();
     if (!Array.isArray(payload)) throw new Error("Expected a list of jobs");
+    publishedCommutes = estimates;
     jobs = payload.filter((job) => job && typeof job === "object").map((job) => {
       const employmentTypes = Array.isArray(job.employment_types) ? job.employment_types : [];
       const shiftPeriods = Array.isArray(job.shift_periods) ? job.shift_periods : [];
       const businessName = typeof job.business_name === "string" ? job.business_name.trim() : "";
       return {
         ...job,
+        updated_at: typeof job.updated_at === "string" && job.updated_at ? job.updated_at : null,
+        sortTitle: typeof job.title === "string" ? normalize(job.title.trim()) || null : null,
         business_name: businessName,
         employment_types: employmentTypes,
         shift_periods: shiftPeriods,
@@ -256,7 +308,6 @@ async function loadJobs() {
         ].filter((value) => typeof value === "string").join(" ")),
       };
     });
-    jobs.sort((first, second) => String(second.updated_at ?? "").localeCompare(String(first.updated_at ?? "")));
     state = "ready";
     render();
   } catch {
