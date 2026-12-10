@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Search and filter Toronto job listings from e-Maple.">
-  <title>Toronto Job Board</title>
+  <meta name="description" content="e-Mapleのトロント求人を検索・絞り込みできます。">
+  <title>トロント求人掲示板</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#results">Skip to listings</a>
+  <a class="skip-link" href="#results">求人一覧へ移動</a>
   <main class="container">
     <header class="masthead">
-      <p class="kicker">Listings from e-Maple</p>
-      <h1>Toronto Job Board</h1>
+      <p class="kicker">e-Maple掲載の求人</p>
+      <h1>トロント求人掲示板</h1>
       <div class="streetcar" aria-hidden="true">
         <span class="wire"></span>
         <span class="pole"></span>
@@ -25,119 +25,132 @@
       <div class="route" aria-hidden="true"></div>
     </header>
 
-    <form id="filters" class="filters" role="search" aria-label="Filter job listings">
+    <form id="filters" class="filters" role="search" aria-label="求人を絞り込む">
       <label class="search-field" for="search">
-        Search listings
-        <input id="search" type="search" placeholder="Job, business, or location" autocomplete="off">
+        求人を検索
+        <input id="search" type="search" placeholder="職種、店名・会社名、勤務地" autocomplete="off">
       </label>
       <div class="filter-grid">
-        <label for="employment">Employment type
+        <label for="employment">雇用形態
           <select id="employment">
-            <option value="">Any employment type</option>
-            <option value="full_time" selected>Full-time</option>
-            <option value="part_time">Part-time</option>
-            <option value="casual_on_call">Casual or on-call</option>
-            <option value="unknown">Not stated</option>
+            <option value="">指定なし</option>
+            <option value="full_time" selected>フルタイム</option>
+            <option value="part_time">パートタイム</option>
+            <option value="casual_on_call">不定期・呼び出し勤務</option>
+            <option value="unknown">記載なし</option>
           </select>
         </label>
-        <label for="shift">Time of day
+        <label for="shift">勤務時間帯
           <select id="shift">
-            <option value="">Any time of day</option>
-            <option value="daytime" selected>Daytime</option>
-            <option value="evening">Evening</option>
-            <option value="overnight">Overnight</option>
-            <option value="night_unspecified">Night, hours unspecified</option>
-            <option value="unknown">Not stated</option>
+            <option value="">指定なし</option>
+            <option value="daytime" selected>日中</option>
+            <option value="evening">夕方・夜</option>
+            <option value="overnight">深夜・早朝</option>
+            <option value="night_unspecified">夜間（詳細不明）</option>
+            <option value="unknown">記載なし</option>
           </select>
         </label>
-        <label for="schedule">Schedule
+        <label for="schedule">シフト形態
           <select id="schedule">
-            <option value="">Any schedule</option>
-            <option value="fixed">Fixed</option>
-            <option value="rotating">Rotating</option>
-            <option value="flexible_by_agreement">Flexible by agreement</option>
-            <option value="on_call">On-call</option>
-            <option value="not_stated">Not stated</option>
+            <option value="">指定なし</option>
+            <option value="fixed">固定シフト</option>
+            <option value="rotating">交代制</option>
+            <option value="flexible_by_agreement">応相談</option>
+            <option value="on_call">呼び出し勤務</option>
+            <option value="not_stated">記載なし</option>
           </select>
         </label>
-        <label for="tips">Tips offered
+        <label for="tips">チップの有無
           <select id="tips">
-            <option value="">Any</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-            <option value="unknown">Not stated</option>
+            <option value="">指定なし</option>
+            <option value="yes">あり</option>
+            <option value="no">なし</option>
+            <option value="unknown">記載なし</option>
           </select>
         </label>
-        <label for="tip-inclusion">Tips in quoted pay
+        <label for="tip-inclusion">給与にチップを含むか
           <select id="tip-inclusion">
-            <option value="">Any</option>
-            <option value="yes">Included</option>
-            <option value="unconfirmed">Inclusion not confirmed</option>
+            <option value="">指定なし</option>
+            <option value="yes">含む</option>
+            <option value="unconfirmed">記載・確認なし</option>
           </select>
         </label>
 
-        <label for="max-transit-minutes" id="transit-filter" hidden>Maximum transit commute
+        <label for="max-transit-minutes" id="transit-filter" hidden>通勤時間の上限
           <select id="max-transit-minutes">
-            <option value="">Any duration</option>
-            <option value="15">15 minutes</option>
-            <option value="30">30 minutes</option>
-            <option value="45">45 minutes</option>
-            <option value="60">60 minutes</option>
-            <option value="90">90 minutes</option>
-            <option value="120">120 minutes</option>
+            <option value="">指定なし</option>
+            <option value="15">15分以内</option>
+            <option value="30">30分以内</option>
+            <option value="45">45分以内</option>
+            <option value="60">60分以内</option>
+            <option value="90">90分以内</option>
+            <option value="120">120分以内</option>
           </select>
         </label>
       </div>
+      <fieldset class="date-filter">
+        <legend>更新日の範囲</legend>
+        <label for="date-from">開始日
+          <input id="date-from" type="date">
+        </label>
+        <label for="date-to">終了日
+          <input id="date-to" type="date">
+        </label>
+        <div class="date-presets">
+          <button type="button" class="button-subtle" data-recent-days="7">直近7日間</button>
+          <button type="button" class="button-subtle" data-recent-days="14">直近14日間</button>
+        </div>
+      </fieldset>
     </form>
 
     <section id="results" aria-labelledby="results-heading">
       <div class="results-heading">
         <div class="results-info">
-          <h2 id="results-heading">Job listings</h2>
-          <p id="result-count" role="status">Loading listings…</p>
+          <h2 id="results-heading">求人一覧</h2>
+          <p id="result-count" role="status">求人を読み込み中…</p>
           <p id="commute-status" role="status"></p>
         </div>
         <div class="results-actions">
-          <label for="sort-order" class="results-sort">Sort by
+          <label for="sort-order" class="results-sort">並び替え
             <select id="sort-order">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="title">Job title A–Z</option>
-              <option value="pay-lowest">Lowest pay first</option>
-              <option value="pay-highest">Highest pay first</option>
-              <optgroup id="commute-sort-options" label="Scheduled transit" hidden disabled>
-                <option value="commute-shortest">Shortest commute</option>
-                <option value="commute-longest">Longest commute</option>
+              <option value="newest">更新が新しい順</option>
+              <option value="oldest">更新が古い順</option>
+              <option value="title">求人タイトル順</option>
+              <option value="pay-lowest">給与が低い順</option>
+              <option value="pay-highest">給与が高い順</option>
+              <optgroup id="commute-sort-options" label="通勤時間の目安" hidden disabled>
+                <option value="commute-shortest">通勤時間が短い順</option>
+                <option value="commute-longest">通勤時間が長い順</option>
               </optgroup>
             </select>
           </label>
           <input id="commute-file" class="visually-hidden" type="file" accept=".json,application/json">
-          <label for="commute-file" class="button-subtle file-label">Load commute times</label>
-          <button type="button" id="remove-commutes" class="button-subtle" hidden>Remove times</button>
-          <button type="reset" form="filters" id="clear-filters" class="button-subtle" hidden>Clear filters</button>
+          <label for="commute-file" class="button-subtle file-label">通勤時間ファイルを読み込む</label>
+          <button type="button" id="remove-commutes" class="button-subtle" hidden>読み込んだ通勤時間を解除</button>
+          <button type="reset" form="filters" id="clear-filters" class="button-subtle" hidden>絞り込みを解除</button>
         </div>
       </div>
       <p id="empty" class="empty" hidden></p>
-      <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Scrollable job listings">
+      <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="求人一覧（スクロール可能）">
         <table aria-labelledby="results-heading">
           <thead>
             <tr>
-              <th scope="col">Original post</th>
-              <th scope="col" id="transit-column" hidden>Scheduled transit</th>
-              <th scope="col" id="business-column" hidden>Business</th>
-              <th scope="col" class="job-location">Location</th>
-              <th scope="col">Pay</th>
-              <th scope="col">Employment type</th>
-              <th scope="col">Hours and shifts</th>
-              <th scope="col">Schedule</th>
-              <th scope="col">Tips</th>
-              <th scope="col">Updated</th>
+              <th scope="col">元の求人投稿</th>
+              <th scope="col" id="transit-column" hidden>通勤時間の目安</th>
+              <th scope="col" id="business-column" hidden>店名・会社名</th>
+              <th scope="col" class="job-location">勤務地</th>
+              <th scope="col">給与</th>
+              <th scope="col">雇用形態</th>
+              <th scope="col">勤務時間・曜日</th>
+              <th scope="col">シフト形態</th>
+              <th scope="col">チップ</th>
+              <th scope="col">更新日</th>
             </tr>
           </thead>
           <tbody id="job-list" aria-busy="true"></tbody>
         </table>
       </div>
-      <div class="more"><button type="button" id="load-more" class="button-primary" hidden>Show more jobs</button></div>
+      <div class="more"><button type="button" id="load-more" class="button-primary" hidden>さらに表示</button></div>
     </section>
   </main>
 </body>

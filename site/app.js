@@ -1,16 +1,16 @@
 const pageSize = 50;
 const labels = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  casual_on_call: "Casual or on-call",
-  daytime: "Daytime",
-  evening: "Evening",
-  overnight: "Overnight",
-  night_unspecified: "Night, hours unspecified",
-  fixed: "Fixed",
-  rotating: "Rotating",
-  flexible_by_agreement: "Flexible by agreement",
-  on_call: "On-call",
+  full_time: ["フルタイム", "Full-time"],
+  part_time: ["パートタイム", "Part-time"],
+  casual_on_call: ["不定期・呼び出し勤務", "Casual or on-call"],
+  daytime: ["日中", "Daytime"],
+  evening: ["夕方・夜", "Evening"],
+  overnight: ["深夜・早朝", "Overnight"],
+  night_unspecified: ["夜間（詳細不明）", "Night, hours unspecified"],
+  fixed: ["固定シフト", "Fixed"],
+  rotating: ["交代制", "Rotating"],
+  flexible_by_agreement: ["応相談", "Flexible by agreement"],
+  on_call: ["呼び出し勤務", "On-call"],
 };
 const filters = document.querySelector("#filters");
 const search = document.querySelector("#search");
@@ -20,6 +20,8 @@ const schedule = document.querySelector("#schedule");
 const tips = document.querySelector("#tips");
 const tipInclusion = document.querySelector("#tip-inclusion");
 const maxTransit = document.querySelector("#max-transit-minutes");
+const dateFrom = document.querySelector("#date-from");
+const dateTo = document.querySelector("#date-to");
 const transitFilter = document.querySelector("#transit-filter");
 const transitColumn = document.querySelector("#transit-column");
 const businessColumn = document.querySelector("#business-column");
@@ -34,9 +36,12 @@ const clear = document.querySelector("#clear-filters");
 const more = document.querySelector("#load-more");
 const sortOrder = document.querySelector("#sort-order");
 const commuteSortOptions = document.querySelector("#commute-sort-options");
-const filterFields = [search, employment, shift, schedule, tips, tipInclusion, maxTransit];
-const dateFormatter = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "UTC" });
-const titleCollator = new Intl.Collator("en-CA", { numeric: true, sensitivity: "base" });
+const filterFields = [search, employment, shift, schedule, tips, tipInclusion, maxTransit, dateFrom, dateTo];
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "UTC" });
+const torontoCalendar = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit",
+});
+const titleCollator = new Intl.Collator("ja-JP", { numeric: true, sensitivity: "base" });
 
 let jobs = [];
 let shown = pageSize;
@@ -67,6 +72,15 @@ function displayDate(value) {
   if (!day) return null;
   const date = new Date(`${day}T00:00:00Z`);
   return Number.isNaN(date.getTime()) ? null : { day, label: dateFormatter.format(date) };
+}
+
+function setRecentDates(days) {
+  const { year, month, day } = Object.fromEntries(torontoCalendar.formatToParts(new Date())
+    .map(({ type, value }) => [type, value]));
+  dateTo.value = `${year}-${month}-${day}`;
+  const first = new Date(`${dateTo.value}T00:00:00Z`);
+  first.setUTCDate(first.getUTCDate() - days + 1);
+  dateFrom.value = first.toISOString().slice(0, 10);
 }
 
 function sourceURL(job) {
@@ -140,14 +154,14 @@ const sortModes = {
 
 function jobRow(job, hasBusinesses, hasCommutes) {
   const row = textElement("tr");
-  const name = job.title || "Job listing";
+  const name = job.title || "求人情報";
   const title = textElement("th", null, "job-title");
   title.scope = "row";
   const url = sourceURL(job);
   if (url) {
     const link = textElement("a", name);
     link.href = url;
-    link.setAttribute("aria-label", `View original e-Maple post: ${name}`);
+    link.setAttribute("aria-label", `e-Mapleの元の投稿を見る：${name}`);
     title.append(link);
   } else {
     title.textContent = name;
@@ -160,19 +174,19 @@ function jobRow(job, hasBusinesses, hasCommutes) {
     time.dateTime = date.day;
     updated.append(time);
   }
-  const periods = job.shift_periods.map((value) => labels[value]).filter(Boolean).join(", ");
+  const periods = job.shift_periods.map((value) => labels[value]?.[0]).filter(Boolean).join("、");
   const workHours = [periods, job.hours_and_days].filter(Boolean).join(" · ");
-  const tipText = job.tips_included_in_pay === true ? "Included in pay" :
-    job.with_tips === true ? "Offered" : job.with_tips === false ? "No tips" : "—";
-  const workTypes = job.employment_types.map((value) => labels[value]).filter(Boolean).join(", ");
+  const tipText = job.tips_included_in_pay === true ? "給与に含む" :
+    job.with_tips === true ? "あり" : job.with_tips === false ? "なし" : "—";
+  const workTypes = job.employment_types.map((value) => labels[value]?.[0]).filter(Boolean).join("、");
   const commute = commuteFor(job);
   row.append(title);
-  if (hasCommutes) row.append(textElement("td", commute ? `${commute.minutes} min` : "—", "job-transit"));
-  if (hasBusinesses) row.append(textElement("td", job.business_name || "Not stated"));
+  if (hasCommutes) row.append(textElement("td", commute ? `${commute.minutes}分` : "—", "job-transit"));
+  if (hasBusinesses) row.append(textElement("td", job.business_name || "記載なし"));
   row.append(textElement("td", commute?.address || job.location || "—", "job-location"));
   row.append(textElement("td", job.pay || "—", "job-pay"),
     textElement("td", workTypes || "—"), textElement("td", workHours || "—", "job-hours"),
-    textElement("td", labels[job.schedule] || "—"), textElement("td", tipText), updated);
+    textElement("td", labels[job.schedule]?.[0] || "—"), textElement("td", tipText), updated);
   return row;
 }
 
@@ -192,8 +206,8 @@ function render() {
   const commutes = privateCommutes ?? publishedCommutes;
   if (commutes && state === "ready") {
     commuteStatus.textContent = hasCommutes
-      ? `Scheduled transit estimates for ${commutes.day} at ${commutes.departure} Toronto time.`
-      : "The commute file has no matches in these listings.";
+      ? `公共交通機関での通勤時間の目安（${commutes.day} ${commutes.departure}出発・トロント時間）`
+      : "通勤時間ファイルに現在の求人と一致するデータがありません。";
   }
 
   clear.hidden = state !== "ready" || filterFields.every((field) => !field.value);
@@ -201,10 +215,14 @@ function render() {
 
   const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
   const maximum = maxTransit.value ? Number(maxTransit.value) : null;
+  const from = dateFrom.value;
+  const to = dateTo.value;
   const matches = jobs.filter((job) => {
     const commute = commuteFor(job);
     const searchText = commute?.address ? `${job.searchText} ${normalize(commute.address)}` : job.searchText;
+    const day = job.updated_at?.slice(0, 10);
     return words.every((word) => searchText.includes(word)) &&
+      ((!from && !to) || (day && (!from || day >= from) && (!to || day <= to))) &&
       valuesMatch(job.employment_types, employment.value) &&
       valuesMatch(job.shift_periods, shift.value) &&
       (!schedule.value || job.schedule === schedule.value) &&
@@ -219,16 +237,27 @@ function render() {
   tableWrap.hidden = matches.length === 0;
   more.hidden = matches.length <= shown;
   empty.hidden = matches.length > 0;
-  empty.textContent = jobs.length ? "No listings match your filters." : "There are no listings to show yet.";
-  const amount = matches.length.toLocaleString("en-CA");
-  const visibleCount = Math.min(shown, matches.length).toLocaleString("en-CA");
+  empty.textContent = jobs.length ? "条件に一致する求人がありません。" : "掲載中の求人はありません。";
+  const amount = matches.length.toLocaleString("ja-JP");
+  const visibleCount = Math.min(shown, matches.length).toLocaleString("ja-JP");
   count.textContent = matches.length > shown
-    ? `Showing ${visibleCount} of ${amount} jobs`
-    : `${amount} ${matches.length === 1 ? "job" : "jobs"}`;
+    ? `${amount}件中${visibleCount}件を表示`
+    : `${amount}件`;
 }
 
 filters.addEventListener("submit", (event) => event.preventDefault());
-filters.addEventListener("input", () => {
+filters.addEventListener("input", (event) => {
+  if (dateFrom.value && dateTo.value && dateFrom.value > dateTo.value) {
+    if (event.target === dateFrom) dateTo.value = dateFrom.value;
+    if (event.target === dateTo) dateFrom.value = dateTo.value;
+  }
+  shown = pageSize;
+  render();
+});
+filters.addEventListener("click", (event) => {
+  const { recentDays } = event.target.dataset;
+  if (!recentDays) return;
+  setRecentDates(Number(recentDays));
   shown = pageSize;
   render();
 });
@@ -256,7 +285,7 @@ commuteFile.addEventListener("change", async () => {
     shown = pageSize;
     render();
   } catch {
-    if (version === fileVersion) commuteStatus.textContent = "Couldn’t read that commute file.";
+    if (version === fileVersion) commuteStatus.textContent = "通勤時間ファイルを読み込めませんでした。";
   } finally {
     if (version === fileVersion) commuteFile.value = "";
   }
@@ -313,8 +342,8 @@ async function loadJobs() {
         schedule: job.schedule || "not_stated",
         searchText: normalize([
           job.title, businessName, job.location, job.pay, job.hours_and_days,
-          ...employmentTypes.map((value) => labels[value]),
-          ...shiftPeriods.map((value) => labels[value]), labels[job.schedule],
+          ...employmentTypes.flatMap((value) => labels[value] ?? []),
+          ...shiftPeriods.flatMap((value) => labels[value] ?? []), ...(labels[job.schedule] ?? []),
         ].filter((value) => typeof value === "string").join(" ")),
       };
     });
@@ -322,8 +351,8 @@ async function loadJobs() {
     render();
   } catch {
     state = "error";
-    count.textContent = "Listings unavailable";
-    empty.textContent = "Couldn’t load the listings. Refresh the page to try again.";
+    count.textContent = "求人情報を取得できませんでした";
+    empty.textContent = "ページを再読み込みして、もう一度お試しください。";
     empty.hidden = false;
     tableWrap.hidden = true;
   } finally {
@@ -331,4 +360,5 @@ async function loadJobs() {
   }
 }
 
+setRecentDates(7);
 loadJobs();

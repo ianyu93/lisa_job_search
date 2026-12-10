@@ -108,11 +108,18 @@ h1 {
   display: grid; gap: 10px 12px;
   grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
 }
+.date-filter {
+  display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px;
+  min-width: 0; margin: 0; padding: 0; border: 0;
+}
+.date-filter legend { padding: 0; margin-bottom: 4px; font-size: .78rem; font-weight: 800; }
+.date-filter label { flex: 0 1 9.5rem; }
+.date-presets { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters label {
   display: grid; gap: 3px; min-width: 0;
   color: var(--ink); font-size: .78rem; font-weight: 800; line-height: 1.2;
 }
-select, input[type="search"] {
+select, input[type="search"], input[type="date"] {
   width: 100%; min-height: 38px; margin: 0;
   padding: 6px 9px;
   color: var(--ink); background: #fffdf9;
@@ -263,7 +270,10 @@ td.job-date { color: var(--muted); font-variant-numeric: tabular-nums; white-spa
   .filters { padding: 10px 10px 12px; gap: 8px; border-radius: 14px; box-shadow: 3px 3px 0 var(--peach); }
   .filter-grid { gap: 8px 10px; }
   .filters label { font-size: .74rem; }
-  select, input[type="search"] { font-size: 1rem; min-height: 40px; }
+  select, input[type="search"], input[type="date"] { font-size: 1rem; min-height: 40px; }
+  .date-filter label { flex: 1 1 0; }
+  .date-filter input { min-width: 0; }
+  .date-presets { flex-basis: 100%; }
 
   #results { margin-top: 14px; }
   .results-heading { gap: 6px; margin-bottom: 8px; }
