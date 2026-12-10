@@ -22,6 +22,7 @@ const tipInclusion = document.querySelector("#tip-inclusion");
 const maxTransit = document.querySelector("#max-transit-minutes");
 const dateFrom = document.querySelector("#date-from");
 const dateTo = document.querySelector("#date-to");
+const datePresets = [...document.querySelectorAll("[data-recent-days]")];
 const transitFilter = document.querySelector("#transit-filter");
 const transitColumn = document.querySelector("#transit-column");
 const businessColumn = document.querySelector("#business-column");
@@ -74,13 +75,17 @@ function displayDate(value) {
   return Number.isNaN(date.getTime()) ? null : { day, label: dateFormatter.format(date) };
 }
 
-function setRecentDates(days) {
+function recentDates(days) {
   const { year, month, day } = Object.fromEntries(torontoCalendar.formatToParts(new Date())
     .map(({ type, value }) => [type, value]));
-  dateTo.value = `${year}-${month}-${day}`;
-  const first = new Date(`${dateTo.value}T00:00:00Z`);
+  const today = `${year}-${month}-${day}`;
+  const first = new Date(`${today}T00:00:00Z`);
   first.setUTCDate(first.getUTCDate() - days + 1);
-  dateFrom.value = first.toISOString().slice(0, 10);
+  return [first.toISOString().slice(0, 10), today];
+}
+
+function setRecentDates(days) {
+  [dateFrom.value, dateTo.value] = recentDates(days);
 }
 
 function sourceURL(job) {
@@ -211,12 +216,19 @@ function render() {
   }
 
   clear.hidden = state !== "ready" || filterFields.every((field) => !field.value);
+  const from = dateFrom.value;
+  const to = dateTo.value;
+  let activeRange = "";
+  for (const preset of datePresets) {
+    const [start, end] = recentDates(Number(preset.dataset.recentDays));
+    const active = from === start && to === end;
+    preset.setAttribute("aria-pressed", String(active));
+    if (active) activeRange = preset.textContent;
+  }
   if (state !== "ready") return;
 
   const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
   const maximum = maxTransit.value ? Number(maxTransit.value) : null;
-  const from = dateFrom.value;
-  const to = dateTo.value;
   const matches = jobs.filter((job) => {
     const commute = commuteFor(job);
     const searchText = commute?.address ? `${job.searchText} ${normalize(commute.address)}` : job.searchText;
@@ -240,9 +252,10 @@ function render() {
   empty.textContent = jobs.length ? "条件に一致する求人がありません。" : "掲載中の求人はありません。";
   const amount = matches.length.toLocaleString("ja-JP");
   const visibleCount = Math.min(shown, matches.length).toLocaleString("ja-JP");
-  count.textContent = matches.length > shown
+  const resultCount = matches.length > shown
     ? `${amount}件中${visibleCount}件を表示`
     : `${amount}件`;
+  count.textContent = activeRange ? `${activeRange}：${resultCount}` : resultCount;
 }
 
 filters.addEventListener("submit", (event) => event.preventDefault());
