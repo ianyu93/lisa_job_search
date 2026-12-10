@@ -87,7 +87,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
+      url: ${{ steps.publish.outputs.page_url || steps.publish-retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -99,6 +99,14 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v4
         id: publish
+        continue-on-error: true
+      - name: Wait for Pages artifact registration
+        if: steps.publish.outcome == 'failure'
+        run: sleep 5
+      - name: Retry Pages deployment
+        if: steps.publish.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        id: publish-retry
 
   report-listing-failure:
     if: ${{ !cancelled() && needs.refresh.outputs.listings == 'failure' }}
