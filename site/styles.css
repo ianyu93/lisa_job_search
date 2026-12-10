@@ -62,7 +62,7 @@ h1 {
 
 .filter-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
   gap: .65rem;
 }
 
@@ -98,6 +98,18 @@ h1 {
 .results-heading h2 { font-size: 1.15rem; letter-spacing: -.02em; }
 .results-heading p { color: var(--muted); font-size: .9rem; }
 
+.results-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.file-label { display: inline-flex; align-items: center; cursor: pointer; }
+#commute-file:focus-visible + .file-label { outline: 2px solid var(--focus); outline-offset: 3px; }
+
 .table-wrap {
   overflow-x: auto;
   background: var(--surface);
@@ -123,6 +135,8 @@ tbody tr:focus-within, tbody tr:focus { background: #edf3e9; }
 td { overflow-wrap: anywhere; }
 .job-title { width: 24%; font-weight: 620; overflow-wrap: anywhere; }
 .job-date { white-space: nowrap; color: var(--muted); }
+.job-transit { white-space: nowrap; }
+.table-wrap.has-commutes table { min-width: 72rem; }
 
 .button-subtle, .button-primary {
   border-radius: .4rem;

@@ -3,4 +3,5 @@
 *.duckdb
 *.duckdb.wal
 .venv/
+.local/
 __pycache__/

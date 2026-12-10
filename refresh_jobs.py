@@ -82,6 +82,7 @@ def public_record(post, details):
         "id": post_id,
         "url": url,
         "title": public_text(post["title"], 180) or "Job listing",
+        "business_name": public_text(details.get("business_name"), 120),
         "updated_at": post["updated_at"],
         "location": public_text(details["location"], 180),
         "pay": pay,
@@ -158,7 +159,8 @@ def extract_details(post):
         "model": "gpt-6-luna", "reasoning": {"effort": "medium"}, "store": False,
         "instructions": prompt,
         "input": json.dumps({"id": post["id"], "title": redact(post["title"]),
-                             "description": redact(post["description"])}, ensure_ascii=False),
+                             "description": redact(post["description"]),
+                             "posted_by": redact(post.get("posted_by"))}, ensure_ascii=False),
         "text": {"format": {"type": "json_schema", "name": "job_details", "strict": True, "schema": schema}},
     })
     if result.get("status") != "completed":
@@ -171,6 +173,11 @@ def extract_details(post):
     if details.get("post_id") != post["id"] or details.keys() != schema["properties"].keys():
         raise ValueError("unexpected OpenAI output fields or post ID")
     source = (post["title"] or "", post["description"] or "")
+    if details["business_name"] is not None:
+        quotes = details["business_name_evidence"]
+        name_source = (*source, post.get("posted_by") or "")
+        if not quotes or not all(quote and any(quote in text for text in name_source) for quote in quotes):
+            details["business_name"] = None
     unsupported = {"location": None, "pay": None, "employment_types": [], "with_tips": None,
                    "shift_periods": [], "schedule": "not_stated", "hours_and_days": None,
                    "tips_included_in_pay": False}

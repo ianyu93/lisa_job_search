@@ -111,6 +111,18 @@
       "items": {
         "type": "string"
       }
+    },
+    "business_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "business_name_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "required": [
@@ -130,7 +142,9 @@
     "schedule_evidence",
     "hours_and_days_evidence",
     "tips_included_in_pay",
-    "tips_included_in_pay_evidence"
+    "tips_included_in_pay_evidence",
+    "business_name",
+    "business_name_evidence"
   ],
   "additionalProperties": false
 }
