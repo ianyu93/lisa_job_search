@@ -1,12 +1,27 @@
 {
-  "service_date": "2026-12-11",
+  "service_date": "2026-12-14",
   "departure_time": "17:00",
   "routes": {
-    "426512": {
-      "transit_minutes": 36
+    "426134": {
+      "transit_minutes": 17
     },
     "394643": {
       "transit_minutes": 26
+    },
+    "415736": {
+      "transit_minutes": 54
+    },
+    "455074": {
+      "transit_minutes": 36
+    },
+    "463054": {
+      "transit_minutes": 24
+    },
+    "463035": {
+      "transit_minutes": 18
+    },
+    "426512": {
+      "transit_minutes": 36
     },
     "462192": {
       "transit_minutes": 17
@@ -49,9 +64,6 @@
     },
     "462959": {
       "transit_minutes": 41
-    },
-    "455074": {
-      "transit_minutes": 36
     },
     "424000": {
       "transit_minutes": 21
@@ -683,9 +695,6 @@
     "458042": {
       "transit_minutes": 86
     },
-    "415736": {
-      "transit_minutes": 54
-    },
     "457997": {
       "transit_minutes": 26
     },
@@ -937,9 +946,6 @@
     },
     "456813": {
       "transit_minutes": 36
-    },
-    "426134": {
-      "transit_minutes": 17
     },
     "456807": {
       "transit_minutes": 46
