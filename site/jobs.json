@@ -1,18 +1,388 @@
 [
   {
+    "id": "463125",
+    "url": "https://em-canada.com/classified/463125",
+    "title": "Osgoode駅近くのカフェ｜経験者バリスタ募集",
+    "business_name": "solaris coffee Dt",
+    "updated_at": "2026-12-12 22:47",
+    "location": "Near Osgoode station",
+    "pay": null,
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "週3-4日勤務; 土曜日・日曜日の勤務必須; 勤務開始から約2ヶ月後にフルタイム勤務へ移行予定"
+  },
+  {
+    "id": "463122",
+    "url": "https://em-canada.com/classified/463122",
+    "title": "新しいバーテンダー募集",
+    "business_name": null,
+    "updated_at": "2026-12-12 21:58",
+    "location": "Ossington 駅周辺",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime"
+    ],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "12:00~close"
+  },
+  {
+    "id": "463121",
+    "url": "https://em-canada.com/classified/463121",
+    "title": "バーテンダー募集",
+    "business_name": null,
+    "updated_at": "2026-12-12 21:55",
+    "location": "Near Ossington station",
+    "pay": null,
+    "employment_types": [
+      "part_time",
+      "full_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "12:00~close"
+  },
+  {
+    "id": "463117",
+    "url": "https://em-canada.com/classified/463117",
+    "title": "Recruiting spa staff members",
+    "business_name": null,
+    "updated_at": "2026-12-12 19:10",
+    "location": null,
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "394643",
+    "url": "https://em-canada.com/classified/394643",
+    "title": "【スタイリスト募集中】📍ダウンタウン 🍙モーニング・ランチ付き🇯🇵日本からも応募可",
+    "business_name": "Maya Hair Salon",
+    "updated_at": "2026-12-12 18:17",
+    "location": "635 Bloor St W, Toronto, ON M6G 1K8",
+    "pay": "Starting Salary: $20.00/hr and Up",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "Weekend work preferred; Sundays are closed."
+  },
+  {
+    "id": "462674",
+    "url": "https://em-canada.com/classified/462674",
+    "title": "キッチンスタッフ、焼き鳥居酒屋「ざっ串」クイーン店、スタッフ募集",
+    "business_name": "Zakkushi on Queen",
+    "updated_at": "2026-12-12 16:48",
+    "location": "620 Queen St W, Toronto, ON M6J 1E4",
+    "pay": "$17.95/hour + TIP～",
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening",
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "4–7 hours between 16:30 and 24:30"
+  },
+  {
+    "id": "459822",
+    "url": "https://em-canada.com/classified/459822",
+    "title": "焼き鳥居酒屋『ざっ串』クイーン店、 ホールスタッフ大募集！",
+    "business_name": "Zakkushi on Queen W",
+    "updated_at": "2026-12-12 15:09",
+    "location": "620 Queen St W, Toronto, ON M6J 1E4",
+    "pay": "$17.95/hour",
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening",
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "17:15-24:30の間で3-6時間程度"
+  },
+  {
+    "id": "438394",
+    "url": "https://em-canada.com/classified/438394",
+    "title": "【King West】ヘッドスパスタッフ募集｜研修あり・複数名募集・非常に競争力のある報酬・ワーホリ大歓迎 TO. Nails Touch",
+    "business_name": "TO. Nails Touch",
+    "updated_at": "2026-12-12 14:34",
+    "location": "317 King Street West, Toronto, ON M5V 1J5",
+    "pay": "$18〜$22／時",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "週3〜5日、シフト応相談"
+  },
+  {
+    "id": "438403",
+    "url": "https://em-canada.com/classified/438403",
+    "title": "【King West】アイラッシュテクニシャン募集｜複数名募集・時給$18〜$22・ワーホリ大歓迎 TO. Nails Touch",
+    "business_name": "TO. Nails Touch",
+    "updated_at": "2026-12-12 13:24",
+    "location": "317 King Street West, Toronto, ON M5V 1J5 (King West)",
+    "pay": "時給：$18〜$22／時",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "週3〜5日、シフト応相談"
+  },
+  {
+    "id": "438399",
+    "url": "https://em-canada.com/classified/438399",
+    "title": "【King West】エキスパートバリスタ募集｜複数名募集・時給$18〜$22・ワーホリ大歓迎 TO. Nails Touch",
+    "business_name": "TO. Nails Touch",
+    "updated_at": "2026-12-12 13:23",
+    "location": "317 King Street West, Toronto, ON M5V 1J5",
+    "pay": "$18〜$22／時",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "460285",
+    "url": "https://em-canada.com/classified/460285",
+    "title": "新しいバーテンダーを募集しています",
+    "business_name": null,
+    "updated_at": "2026-12-12 12:04",
+    "location": null,
+    "pay": null,
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening",
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "週2，3回程；午後5時〜午前1時まで"
+  },
+  {
+    "id": "462965",
+    "url": "https://em-canada.com/classified/462965",
+    "title": "焼き鳥居酒屋『ざっ串』Carlton店、 キッチンスタッフ大募集！",
+    "business_name": "Zakkushi on Carlton",
+    "updated_at": "2026-12-12 11:44",
+    "location": "193 Carlton St, Toronto, ON M5A 2K7",
+    "pay": "$17.95/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "Weekdays 16:00-24:00, 4-8 hours; 3-5 days per week. Saturday and Sunday lunch shifts 11:30am-16pm."
+  },
+  {
+    "id": "438397",
+    "url": "https://em-canada.com/classified/438397",
+    "title": "【King West】ネイルテクニシャン募集｜研修あり・複数名募集・時給$18〜$22・ワーホリ大歓迎 TO. Nails Touch",
+    "business_name": "TO. Nails Touch",
+    "updated_at": "2026-12-12 11:32",
+    "location": "317 King Street West, Toronto, ON M5V 1J5",
+    "pay": "$18〜$22／時",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "週3〜5日、シフト応相談"
+  },
+  {
     "id": "426403",
     "url": "https://em-canada.com/classified/426403",
     "title": "博多一幸舎 サーバー大募集 Osgoode 駅 徒歩1分 Dundas 駅 徒歩3分",
     "business_name": "博多一幸舎",
-    "updated_at": "2026-12-11 22:37",
+    "updated_at": "2026-12-12 11:11",
     "location": "249 Queen St West; 257Queen St West; 374A Yonge St",
-    "pay": "$17.95 +チップ",
+    "pay": "$17.95/hour",
     "employment_types": [],
     "with_tips": true,
     "tips_included_in_pay": false,
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": null
+  },
+  {
+    "id": "385928",
+    "url": "https://em-canada.com/classified/385928",
+    "title": "Izakaya Juでキッチン経験者を募集してます。",
+    "business_name": "Izakaya Ju",
+    "updated_at": "2026-12-12 10:53",
+    "location": "J Town",
+    "pay": "$17.95/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "週末勤務可能な方（週末も勤務可能）"
+  },
+  {
+    "id": "426134",
+    "url": "https://em-canada.com/classified/426134",
+    "title": "Mother's dumplings (421 Spadina Ave)でServerの募集です。",
+    "business_name": "Mother's dumplings",
+    "updated_at": "2026-12-12 10:30",
+    "location": "421 Spadina Ave",
+    "pay": "$17.95/h",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "12:00-22:30"
+  },
+  {
+    "id": "457207",
+    "url": "https://em-canada.com/classified/457207",
+    "title": "WE’RE HIRING! ウェイターを募集しています！!",
+    "business_name": "THE 5TH TASTE SUSHI",
+    "updated_at": "2026-12-12 10:28",
+    "location": "362 Wilson Ave, North York, ON",
+    "pay": null,
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "463090",
+    "url": "https://em-canada.com/classified/463090",
+    "title": "サンドイッチのお店『EGG CLUB』Union Station店でスタッフ募集！時給$17.95＋チップ",
+    "business_name": "EGG CLUB",
+    "updated_at": "2026-12-12 08:24",
+    "location": "65 Front Street West, Union station, Toronto, ON M5J 1E3 (Fresh Market内)",
+    "pay": "$17.95/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "勤務時間：7:30から20:00ごろの5-8時間～。週に5日以上働ける方。"
+  },
+  {
+    "id": "456922",
+    "url": "https://em-canada.com/classified/456922",
+    "title": "JCCC Language Programでは成人クラスのアシスタントを募集しています。",
+    "business_name": "JCCC Language Program",
+    "updated_at": "2026-12-12 06:39",
+    "location": "Eglinton × Don Mills",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening"
+    ],
+    "schedule": "fixed",
+    "hours_and_days": "２０２７年１月１２日～３月１６日、毎週火曜日７-９ｐｍ、１０週間"
+  },
+  {
+    "id": "451732",
+    "url": "https://em-canada.com/classified/451732",
+    "title": "高級焼鳥おまかせ店｜キッチン・ディッシュウォッシャー・サーバー・Assistant Manager候補募集｜Toronto Yorkville｜就労可能者限定",
+    "business_name": "Yakitori Momiji（焼鳥 椛）",
+    "updated_at": "2026-12-12 00:53",
+    "location": "Toronto Yorkville",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "Dishwasher: 週4回以上働ける方"
+  },
+  {
+    "id": "463086",
+    "url": "https://em-canada.com/classified/463086",
+    "title": "女性のみで構成されるチームに加わってくださるスタッフを募集しています。",
+    "business_name": null,
+    "updated_at": "2026-12-12 00:33",
+    "location": null,
+    "pay": "時給25～40ドル",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "462794",
+    "url": "https://em-canada.com/classified/462794",
+    "title": "ダウンタウン（College St沿い）にある日本食レストラン「さんぽ（Sampo）」では、一緒に働いてくれるサーバー（ホールスタッフ）を募集しています！",
+    "business_name": "Sampo",
+    "updated_at": "2026-12-12 00:26",
+    "location": "370 College St, Toronto, ON",
+    "pay": "$17.95 per hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "Some days, work ends around 27:30 / 3:30 the next morning."
   },
   {
     "id": "463078",
@@ -66,24 +436,6 @@
     "hours_and_days": "週3〜4日勤務歓迎。最初の約3週間は土日勤務からスタート。1日約8〜9時間、7:45am〜6:15pmの間。"
   },
   {
-    "id": "426134",
-    "url": "https://em-canada.com/classified/426134",
-    "title": "Mother's dumplings (421 Spadina Ave)でServerの募集です。",
-    "business_name": "Mother's dumplings",
-    "updated_at": "2026-12-11 19:40",
-    "location": "421 Spadina Ave",
-    "pay": "$17.95/h",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "12:00-22:30"
-  },
-  {
     "id": "462262",
     "url": "https://em-canada.com/classified/462262",
     "title": "Kinton Ramen Vaughanではキッチン、サービススタッフを募集しています！",
@@ -118,24 +470,6 @@
     "shift_periods": [],
     "schedule": "fixed",
     "hours_and_days": "Sushi chef: 4 days/week, 40 hours/week; Thursday–Sunday shifts, days off Monday–Wednesday. All-rounder: approximately 20 hours/week; Thursday–Sunday shifts; restaurant closed Monday–Wednesday."
-  },
-  {
-    "id": "394643",
-    "url": "https://em-canada.com/classified/394643",
-    "title": "【スタイリスト募集中】📍ダウンタウン 🍙モーニング・ランチ付き🇯🇵日本からも応募可",
-    "business_name": "Maya Hair Salon",
-    "updated_at": "2026-12-11 17:25",
-    "location": "635 Bloor St W, Toronto, ON M6G 1K8",
-    "pay": "$20.00/hr and Up",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "週末は出勤希望; 日曜日定休"
   },
   {
     "id": "425362",
@@ -278,36 +612,6 @@
     ],
     "schedule": "not_stated",
     "hours_and_days": "週30～40時間程度。ランチシフト：午前10:30～午後2:30頃、ディナーシフト：午後4:30～午後10:00頃のスプリットシフト。曜日や予約状況により勤務時間が多少変更。"
-  },
-  {
-    "id": "451732",
-    "url": "https://em-canada.com/classified/451732",
-    "title": "高級焼鳥おまかせ店｜キッチン・ディッシュウォッシャー・サーバー・Assistant Manager候補募集｜Toronto Yorkville｜就労可能者限定",
-    "business_name": "Yakitori Momiji（焼鳥 椛）",
-    "updated_at": "2026-12-11 14:31",
-    "location": "Toronto Yorkville",
-    "pay": null,
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": "Dishwasher: able to work 4 or more days per week."
-  },
-  {
-    "id": "385928",
-    "url": "https://em-canada.com/classified/385928",
-    "title": "Izakaya Juでキッチン経験者を募集してます。",
-    "business_name": "Izakaya Ju",
-    "updated_at": "2026-12-11 14:30",
-    "location": "J Town",
-    "pay": "$17.95/hour",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": "Weekend work availability required; hours and specific days not stated."
   },
   {
     "id": "463054",
@@ -835,24 +1139,6 @@
     "hours_and_days": "月曜〜金曜の週5日勤務。8:00〜16:00 または 9:00〜17:00。業務量により勤務時間の変動あり。"
   },
   {
-    "id": "462965",
-    "url": "https://em-canada.com/classified/462965",
-    "title": "焼き鳥居酒屋『ざっ串』Carlton店、 キッチンスタッフ大募集！",
-    "business_name": "Zakkushi on Carlton",
-    "updated_at": "2026-12-09 16:24",
-    "location": "193 Carlton St, Toronto, ON M5A 2K7",
-    "pay": "時給$17.95",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "平日16:00-24:00の間で、4-8時間程度。週3~5勤務。土曜、日曜はランチ営業 11:30am-16pm"
-  },
-  {
     "id": "456026",
     "url": "https://em-canada.com/classified/456026",
     "title": "焼き鳥居酒屋『ざっ串』Carlton店、 ホールスタッフ大募集！",
@@ -919,26 +1205,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": null
-  },
-  {
-    "id": "460285",
-    "url": "https://em-canada.com/classified/460285",
-    "title": "新しいバーテンダーを募集しています",
-    "business_name": null,
-    "updated_at": "2026-12-09 11:56",
-    "location": null,
-    "pay": null,
-    "employment_types": [
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "evening",
-      "overnight"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "週2，3回程; 午後5時〜午前1時まで"
   },
   {
     "id": "424000",
@@ -1205,23 +1471,6 @@
     "hours_and_days": null
   },
   {
-    "id": "457207",
-    "url": "https://em-canada.com/classified/457207",
-    "title": "WE’RE HIRING! ウェイターを募集しています！!",
-    "business_name": "THE 5TH TASTE SUSHI",
-    "updated_at": "2026-12-08 13:43",
-    "location": "362 Wilson Ave, North York, ON",
-    "pay": null,
-    "employment_types": [
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
-  },
-  {
     "id": "462902",
     "url": "https://em-canada.com/classified/462902",
     "title": "Hello Nori King W and York st Sushi Line cook $17.95/hourly Total earning $25-28/h including tips",
@@ -1427,78 +1676,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": null
-  },
-  {
-    "id": "438403",
-    "url": "https://em-canada.com/classified/438403",
-    "title": "【King West】アイラッシュテクニシャン募集｜複数名募集・時給$18〜$22・ワーホリ大歓迎 TO. Nails Touch",
-    "business_name": "TO. Nails Touch",
-    "updated_at": "2026-12-07 09:55",
-    "location": "317 King Street West, Toronto, ON M5V 1J5",
-    "pay": "$18〜$22／時",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "週3〜5日、シフト応相談"
-  },
-  {
-    "id": "438399",
-    "url": "https://em-canada.com/classified/438399",
-    "title": "【King West】エキスパートバリスタ募集｜複数名募集・時給$18〜$22・ワーホリ大歓迎 TO. Nails Touch",
-    "business_name": "TO. Nails Touch",
-    "updated_at": "2026-12-07 09:55",
-    "location": "King Street West, Toronto, ON",
-    "pay": "$18〜$22／時",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
-  },
-  {
-    "id": "438397",
-    "url": "https://em-canada.com/classified/438397",
-    "title": "【King West】ネイルテクニシャン募集｜複数名募集・時給$18〜$22・ワーホリ大歓迎 TO. Nails Touch",
-    "business_name": "TO. Nails Touch",
-    "updated_at": "2026-12-07 09:55",
-    "location": "317 King Street West, Toronto, ON M5V 1J5",
-    "pay": "$18〜$22／時",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "週3〜5日; シフト応相談"
-  },
-  {
-    "id": "438394",
-    "url": "https://em-canada.com/classified/438394",
-    "title": "【King West】ヘッドスパスタッフ募集｜複数名募集・非常に競争力のある報酬・ワーホリ大歓迎 TO. Nails Touch",
-    "business_name": "TO. Nails Touch",
-    "updated_at": "2026-12-07 09:55",
-    "location": "317 King Street West, Toronto, ON M5V 1J5",
-    "pay": "$18〜$22／時",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "週3〜5日、シフト応相談"
   },
   {
     "id": "456615",
@@ -1851,23 +2028,6 @@
     "hours_and_days": "7:30から20:00ごろの5-8時間～; 週に5日以上働ける方"
   },
   {
-    "id": "462794",
-    "url": "https://em-canada.com/classified/462794",
-    "title": "ダウンタウン（College St沿い）にある日本食レストラン「さんぽ（Sampo）」では、一緒に働いてくれるサーバー（ホールスタッフ）を募集しています！",
-    "business_name": "Sampo",
-    "updated_at": "2026-12-06 04:35",
-    "location": "370 College St, Toronto, ON",
-    "pay": "$17.95 per hour",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "overnight"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "勤務終了が27:30／翌3:30頃となる日がある"
-  },
-  {
     "id": "462793",
     "url": "https://em-canada.com/classified/462793",
     "title": "Su karaoke bar スタッフ募集中！",
@@ -1953,26 +2113,6 @@
     ],
     "schedule": "not_stated",
     "hours_and_days": null
-  },
-  {
-    "id": "462674",
-    "url": "https://em-canada.com/classified/462674",
-    "title": "キッチンスタッフ、焼き鳥居酒屋「ざっ串」クイーン店、スタッフ募集",
-    "business_name": "Zakkushi on Queen",
-    "updated_at": "2026-12-05 12:15",
-    "location": "620 Queen St W, Toronto,ON M6J 1E4",
-    "pay": "焼き鳥シェフ: $17.95/hour; キッチンスタッフ: $17.95/hour",
-    "employment_types": [
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "evening",
-      "overnight"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "16:30-24:30の間で4-7時間程度"
   },
   {
     "id": "462748",
@@ -2357,26 +2497,6 @@
     "hours_and_days": null
   },
   {
-    "id": "459822",
-    "url": "https://em-canada.com/classified/459822",
-    "title": "焼き鳥居酒屋『ざっ串』クイーン店、 ホールスタッフ大募集！",
-    "business_name": "ZAKKUSHI GROUP",
-    "updated_at": "2026-12-03 22:58",
-    "location": "620 Queen St W, Toronto, ON M6J 1E4",
-    "pay": "$17.95/hour",
-    "employment_types": [
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "evening",
-      "overnight"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "17:15-24:30の間で3-6時間程度"
-  },
-  {
     "id": "458279",
     "url": "https://em-canada.com/classified/458279",
     "title": "とんかつレストラン「SAKU」Mississauga店にて、キッチンメンバーを追加募集いたします。",
@@ -2661,23 +2781,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": "金土曜日出勤できるの方"
-  },
-  {
-    "id": "456922",
-    "url": "https://em-canada.com/classified/456922",
-    "title": "JCCC Language Programでは成人クラスのアシスタントを募集しています。",
-    "business_name": "JCCC Language Program",
-    "updated_at": "2026-12-02 20:12",
-    "location": "Eglinton × Don Mills (JCCC)",
-    "pay": null,
-    "employment_types": [],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "evening"
-    ],
-    "schedule": "fixed",
-    "hours_and_days": "毎週火曜日７-９ｐｍ、１０週間のコース"
   },
   {
     "id": "462611",

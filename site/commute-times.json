@@ -2,11 +2,41 @@
   "service_date": "2026-12-14",
   "departure_time": "17:00",
   "routes": {
+    "394643": {
+      "transit_minutes": 26
+    },
+    "462674": {
+      "transit_minutes": 9
+    },
+    "459822": {
+      "transit_minutes": 9
+    },
+    "438394": {
+      "transit_minutes": 11
+    },
+    "438403": {
+      "transit_minutes": 11
+    },
+    "438399": {
+      "transit_minutes": 11
+    },
+    "462965": {
+      "transit_minutes": 36
+    },
+    "438397": {
+      "transit_minutes": 11
+    },
     "426134": {
       "transit_minutes": 17
     },
-    "394643": {
-      "transit_minutes": 26
+    "457207": {
+      "transit_minutes": 54
+    },
+    "463090": {
+      "transit_minutes": 18
+    },
+    "462794": {
+      "transit_minutes": 20
     },
     "415736": {
       "transit_minutes": 54
@@ -53,9 +83,6 @@
     "462972": {
       "transit_minutes": 62
     },
-    "462965": {
-      "transit_minutes": 36
-    },
     "456026": {
       "transit_minutes": 36
     },
@@ -98,9 +125,6 @@
     "445142": {
       "transit_minutes": 26
     },
-    "457207": {
-      "transit_minutes": 54
-    },
     "462903": {
       "transit_minutes": 54
     },
@@ -112,18 +136,6 @@
     },
     "462859": {
       "transit_minutes": 24
-    },
-    "438403": {
-      "transit_minutes": 11
-    },
-    "438399": {
-      "transit_minutes": 11
-    },
-    "438397": {
-      "transit_minutes": 11
-    },
-    "438394": {
-      "transit_minutes": 11
     },
     "456615": {
       "transit_minutes": 12
@@ -164,17 +176,11 @@
     "462797": {
       "transit_minutes": 18
     },
-    "462794": {
-      "transit_minutes": 20
-    },
     "462793": {
       "transit_minutes": 30
     },
     "458808": {
       "transit_minutes": 30
-    },
-    "462674": {
-      "transit_minutes": 9
     },
     "462748": {
       "transit_minutes": 14
@@ -211,9 +217,6 @@
     },
     "462703": {
       "transit_minutes": 30
-    },
-    "459822": {
-      "transit_minutes": 9
     },
     "458279": {
       "transit_minutes": 86
