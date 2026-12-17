@@ -1,14 +1,50 @@
 {
-  "service_date": "2026-12-16",
+  "service_date": "2026-12-17",
   "departure_time": "17:00",
   "routes": {
+    "463364": {
+      "transit_minutes": 24
+    },
+    "463359": {
+      "transit_minutes": 46
+    },
+    "463358": {
+      "transit_minutes": 17
+    },
+    "453097": {
+      "transit_minutes": 54
+    },
+    "462674": {
+      "transit_minutes": 9
+    },
+    "394643": {
+      "transit_minutes": 26
+    },
+    "425641": {
+      "transit_minutes": 26
+    },
+    "458156": {
+      "transit_minutes": 30
+    },
+    "462723": {
+      "transit_minutes": 48
+    },
+    "455074": {
+      "transit_minutes": 36
+    },
+    "457820": {
+      "transit_minutes": 108
+    },
+    "420593": {
+      "transit_minutes": 16
+    },
+    "463331": {
+      "transit_minutes": 30
+    },
     "463321": {
       "transit_minutes": 30
     },
     "458438": {
-      "transit_minutes": 26
-    },
-    "394643": {
       "transit_minutes": 26
     },
     "463303": {
@@ -32,14 +68,8 @@
     "463273": {
       "transit_minutes": 18
     },
-    "455074": {
-      "transit_minutes": 36
-    },
     "447395": {
       "transit_minutes": 14
-    },
-    "453097": {
-      "transit_minutes": 54
     },
     "424000": {
       "transit_minutes": 21
@@ -55,9 +85,6 @@
     },
     "463163": {
       "transit_minutes": 71
-    },
-    "462674": {
-      "transit_minutes": 9
     },
     "458279": {
       "transit_minutes": 86
@@ -215,9 +242,6 @@
     "462813": {
       "transit_minutes": 12
     },
-    "420593": {
-      "transit_minutes": 16
-    },
     "462806": {
       "transit_minutes": 46
     },
@@ -253,12 +277,6 @@
     },
     "462727": {
       "transit_minutes": 16
-    },
-    "462670": {
-      "transit_minutes": 74
-    },
-    "462723": {
-      "transit_minutes": 48
     },
     "462708": {
       "transit_minutes": 18
@@ -428,9 +446,6 @@
     "431615": {
       "transit_minutes": 22
     },
-    "457820": {
-      "transit_minutes": 108
-    },
     "462070": {
       "transit_minutes": 18
     },
@@ -491,9 +506,6 @@
     "460586": {
       "transit_minutes": 30
     },
-    "458156": {
-      "transit_minutes": 30
-    },
     "460731": {
       "transit_minutes": 18
     },
@@ -514,9 +526,6 @@
     },
     "460437": {
       "transit_minutes": 38
-    },
-    "425641": {
-      "transit_minutes": 26
     },
     "460509": {
       "transit_minutes": 16
