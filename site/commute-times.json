@@ -1,7 +1,34 @@
 {
-  "service_date": "2026-12-18",
+  "service_date": "2026-12-21",
   "departure_time": "17:00",
   "routes": {
+    "463449": {
+      "transit_minutes": 44
+    },
+    "458156": {
+      "transit_minutes": 30
+    },
+    "463434": {
+      "transit_minutes": 44
+    },
+    "394643": {
+      "transit_minutes": 26
+    },
+    "455074": {
+      "transit_minutes": 36
+    },
+    "430247": {
+      "transit_minutes": 28
+    },
+    "462723": {
+      "transit_minutes": 48
+    },
+    "462670": {
+      "transit_minutes": 74
+    },
+    "463418": {
+      "transit_minutes": 18
+    },
     "424000": {
       "transit_minutes": 21
     },
@@ -16,9 +43,6 @@
     },
     "463390": {
       "transit_minutes": 30
-    },
-    "394643": {
-      "transit_minutes": 26
     },
     "463379": {
       "transit_minutes": 16
@@ -53,15 +77,6 @@
     "425641": {
       "transit_minutes": 26
     },
-    "458156": {
-      "transit_minutes": 30
-    },
-    "462723": {
-      "transit_minutes": 48
-    },
-    "455074": {
-      "transit_minutes": 36
-    },
     "457820": {
       "transit_minutes": 108
     },
@@ -78,7 +93,7 @@
       "transit_minutes": 26
     },
     "463303": {
-      "transit_minutes": 98
+      "transit_minutes": 96
     },
     "463296": {
       "transit_minutes": 54
@@ -105,13 +120,13 @@
       "transit_minutes": 18
     },
     "463187": {
-      "transit_minutes": 27
+      "transit_minutes": 31
     },
     "463163": {
       "transit_minutes": 71
     },
     "458279": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "463151": {
       "transit_minutes": 30
@@ -141,7 +156,7 @@
       "transit_minutes": 17
     },
     "457207": {
-      "transit_minutes": 54
+      "transit_minutes": 60
     },
     "463090": {
       "transit_minutes": 18
@@ -158,14 +173,11 @@
     "463035": {
       "transit_minutes": 18
     },
-    "426512": {
-      "transit_minutes": 36
-    },
     "462192": {
       "transit_minutes": 17
     },
     "415571": {
-      "transit_minutes": 41
+      "transit_minutes": 44
     },
     "463003": {
       "transit_minutes": 16
@@ -186,10 +198,10 @@
       "transit_minutes": 92
     },
     "462974": {
-      "transit_minutes": 44
+      "transit_minutes": 41
     },
     "462972": {
-      "transit_minutes": 62
+      "transit_minutes": 61
     },
     "456026": {
       "transit_minutes": 36
@@ -228,7 +240,7 @@
       "transit_minutes": 26
     },
     "445142": {
-      "transit_minutes": 26
+      "transit_minutes": 24
     },
     "462903": {
       "transit_minutes": 54
@@ -360,7 +372,7 @@
       "transit_minutes": 30
     },
     "462486": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462473": {
       "transit_minutes": 41
@@ -369,7 +381,7 @@
       "transit_minutes": 18
     },
     "462463": {
-      "transit_minutes": 38
+      "transit_minutes": 41
     },
     "462452": {
       "transit_minutes": 30
@@ -402,7 +414,7 @@
       "transit_minutes": 26
     },
     "462349": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462338": {
       "transit_minutes": 18
@@ -411,13 +423,13 @@
       "transit_minutes": 36
     },
     "462320": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462296": {
       "transit_minutes": 18
     },
     "462258": {
-      "transit_minutes": 27
+      "transit_minutes": 31
     },
     "462247": {
       "transit_minutes": 45
@@ -438,10 +450,10 @@
       "transit_minutes": 22
     },
     "462177": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "460442": {
-      "transit_minutes": 17
+      "transit_minutes": 21
     },
     "462168": {
       "transit_minutes": 18
@@ -456,7 +468,7 @@
       "transit_minutes": 18
     },
     "462127": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462110": {
       "transit_minutes": 20
@@ -477,7 +489,7 @@
       "transit_minutes": 96
     },
     "462026": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462021": {
       "transit_minutes": 24
@@ -486,19 +498,19 @@
       "transit_minutes": 16
     },
     "462011": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462007": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "462000": {
       "transit_minutes": 30
     },
     "461992": {
-      "transit_minutes": 23
+      "transit_minutes": 24
     },
     "461991": {
-      "transit_minutes": 23
+      "transit_minutes": 24
     },
     "461978": {
       "transit_minutes": 18
@@ -510,7 +522,7 @@
       "transit_minutes": 30
     },
     "461958": {
-      "transit_minutes": 17
+      "transit_minutes": 21
     },
     "460345": {
       "transit_minutes": 54
@@ -585,10 +597,10 @@
       "transit_minutes": 38
     },
     "453279": {
-      "transit_minutes": 26
+      "transit_minutes": 24
     },
     "456086": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "459708": {
       "transit_minutes": 22
@@ -621,7 +633,7 @@
       "transit_minutes": 92
     },
     "459340": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "459248": {
       "transit_minutes": 36
@@ -675,13 +687,13 @@
       "transit_minutes": 13
     },
     "458736": {
-      "transit_minutes": 17
+      "transit_minutes": 21
     },
     "458735": {
       "transit_minutes": 16
     },
     "456522": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "458527": {
       "transit_minutes": 16
@@ -720,7 +732,7 @@
       "transit_minutes": 36
     },
     "458298": {
-      "transit_minutes": 26
+      "transit_minutes": 24
     },
     "458222": {
       "transit_minutes": 12
@@ -768,7 +780,7 @@
       "transit_minutes": 92
     },
     "458042": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "457997": {
       "transit_minutes": 26
@@ -795,7 +807,7 @@
       "transit_minutes": 108
     },
     "457867": {
-      "transit_minutes": 23
+      "transit_minutes": 24
     },
     "457852": {
       "transit_minutes": 92
@@ -819,7 +831,7 @@
       "transit_minutes": 18
     },
     "457724": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "457719": {
       "transit_minutes": 30
@@ -915,7 +927,7 @@
       "transit_minutes": 13
     },
     "456526": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "457276": {
       "transit_minutes": 30
@@ -945,7 +957,7 @@
       "transit_minutes": 24
     },
     "457189": {
-      "transit_minutes": 41
+      "transit_minutes": 44
     },
     "457158": {
       "transit_minutes": 18
@@ -1014,7 +1026,7 @@
       "transit_minutes": 24
     },
     "456523": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "456819": {
       "transit_minutes": 80
@@ -1038,7 +1050,7 @@
       "transit_minutes": 30
     },
     "456727": {
-      "transit_minutes": 17
+      "transit_minutes": 21
     },
     "454912": {
       "transit_minutes": 21
@@ -1125,7 +1137,7 @@
       "transit_minutes": 30
     },
     "456250": {
-      "transit_minutes": 86
+      "transit_minutes": 96
     },
     "456246": {
       "transit_minutes": 48
@@ -1233,7 +1245,7 @@
       "transit_minutes": 30
     },
     "455281": {
-      "transit_minutes": 72
+      "transit_minutes": 66
     },
     "454921": {
       "transit_minutes": 30
