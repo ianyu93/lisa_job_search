@@ -2,6 +2,24 @@
   "service_date": "2026-12-21",
   "departure_time": "17:00",
   "routes": {
+    "448532": {
+      "transit_minutes": 92
+    },
+    "424000": {
+      "transit_minutes": 21
+    },
+    "463484": {
+      "transit_minutes": 16
+    },
+    "463475": {
+      "transit_minutes": 32
+    },
+    "394643": {
+      "transit_minutes": 26
+    },
+    "454009": {
+      "transit_minutes": 92
+    },
     "463449": {
       "transit_minutes": 44
     },
@@ -10,9 +28,6 @@
     },
     "463434": {
       "transit_minutes": 44
-    },
-    "394643": {
-      "transit_minutes": 26
     },
     "455074": {
       "transit_minutes": 36
@@ -28,9 +43,6 @@
     },
     "463418": {
       "transit_minutes": 18
-    },
-    "424000": {
-      "transit_minutes": 21
     },
     "462965": {
       "transit_minutes": 36
@@ -628,9 +640,6 @@
     },
     "459423": {
       "transit_minutes": 110
-    },
-    "454009": {
-      "transit_minutes": 92
     },
     "459340": {
       "transit_minutes": 96
