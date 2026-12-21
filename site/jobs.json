@@ -1,5 +1,274 @@
 [
   {
+    "id": "463540",
+    "url": "https://em-canada.com/classified/463540",
+    "title": "【キッチンスタッフ募集・フルタイム】Sansotei Ramen Adelaide店・Eaton Centre店｜時給$17.95＋チップ・週40時間・即日勤務可",
+    "business_name": "Sansotei Ramen",
+    "updated_at": "2026-12-20 18:47",
+    "location": "30 Adelaide St E, Toronto; 220 Yonge St (CF Toronto Eaton Centre), Toronto",
+    "pay": "$17.95/hour base; approximately $23〜25/hour including tips after training",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": true,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "Full-time, 40 hours per week"
+  },
+  {
+    "id": "462192",
+    "url": "https://em-canada.com/classified/462192",
+    "title": "AnimeXtreme スタッフ募集 トロント最大級のアニメショップにてスタッフを募集中です。",
+    "business_name": "AnimeXtreme Inc",
+    "updated_at": "2026-12-20 17:47",
+    "location": "327 Spadina Ave. Main Floor, Toronto, ON M5T 2E9",
+    "pay": null,
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime"
+    ],
+    "schedule": "fixed",
+    "hours_and_days": "日〜木 12pm -6pm; 金、土 12pm -7pm; 週2-3"
+  },
+  {
+    "id": "447395",
+    "url": "https://em-canada.com/classified/447395",
+    "title": "Ramen Isshin College ラーメン一心 キッチン募集！",
+    "business_name": "Ramen Isshin College",
+    "updated_at": "2026-12-20 15:50",
+    "location": "421 College St, Toronto",
+    "pay": "$18/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening",
+      "overnight"
+    ],
+    "schedule": "fixed",
+    "hours_and_days": "Sun - Thu 10:30am –23:30 pm; Friday, Saturday 10:30am - 3:00 am. Japanese text also states 日 - 木10:00〜11:30pm; 金土 10:00〜3:00am."
+  },
+  {
+    "id": "463476",
+    "url": "https://em-canada.com/classified/463476",
+    "title": "投稿番号463474は、人身売買や売春に関するものです。ご注意ください。",
+    "business_name": null,
+    "updated_at": "2026-12-20 15:32",
+    "location": "Toronto",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "週1〜OK"
+  },
+  {
+    "id": "458279",
+    "url": "https://em-canada.com/classified/458279",
+    "title": "とんかつレストラン「SAKU」Mississauga店にて、キッチンメンバーを追加募集いたします。",
+    "business_name": "SAKU",
+    "updated_at": "2026-12-20 15:31",
+    "location": "4048 Confederation Pkwy, Mississauga, ON L5B 0J4",
+    "pay": "$17.95",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "Full time: around 3–4 days per week, one weekend day required; shifts between 11:00 and 22:00, with a break. Part time: around 2–3 days per week; shifts between 11:00 and 22:00, with examples listed as 11:00–3:00 and 4:30–22:00."
+  },
+  {
+    "id": "460646",
+    "url": "https://em-canada.com/classified/460646",
+    "title": "Hair salon ✂︎スタイリスト募集✂︎",
+    "business_name": "Seefu NorthYork",
+    "updated_at": "2026-12-20 13:21",
+    "location": null,
+    "pay": "$20/hour (guaranteed 3 months)",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "463532",
+    "url": "https://em-canada.com/classified/463532",
+    "title": "Ramen Misoya キャッシャー・キッチンヘルパー募集",
+    "business_name": "Ramen Misoya",
+    "updated_at": "2026-12-20 11:38",
+    "location": "81 Bay St. Kiosk 9, Toronto",
+    "pay": "$17.95+/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "Monday to Friday, from 10:00 AM onward"
+  },
+  {
+    "id": "460285",
+    "url": "https://em-canada.com/classified/460285",
+    "title": "新しいバーテンダーを募集しています",
+    "business_name": null,
+    "updated_at": "2026-12-20 10:09",
+    "location": null,
+    "pay": null,
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening",
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "週2，3回程、午後5時〜午前1時まで"
+  },
+  {
+    "id": "462998",
+    "url": "https://em-canada.com/classified/462998",
+    "title": "〜代理投稿〜 家事手伝いをしてくださる方大募集！ 主にキッチン廻りのお手伝いです。",
+    "business_name": null,
+    "updated_at": "2026-12-20 08:29",
+    "location": null,
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "日曜日と平日1日もしくは2日。大体、時間は10時頃から15時頃まで。"
+  },
+  {
+    "id": "463521",
+    "url": "https://em-canada.com/classified/463521",
+    "title": "サンドイッチのお店『EGG CLUB』Union Station店でスタッフ募集！時給$17.95＋チップ",
+    "business_name": "EGG CLUB",
+    "updated_at": "2026-12-20 07:56",
+    "location": "65 Front Street West, Union station, Toronto, ON M5J 1E3 (Fresh Market内)",
+    "pay": "$17.95/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "7:30から20:00ごろの5-8時間～; 週に5日以上働ける方"
+  },
+  {
+    "id": "463474",
+    "url": "https://em-canada.com/classified/463474",
+    "title": "【トロント】髪色ネイル自由！週1〜OKのゆるっと働ける店舗スタッフ募集中！",
+    "business_name": null,
+    "updated_at": "2026-12-20 04:26",
+    "location": "Toronto",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "週1日・1日4h〜OK"
+  },
+  {
+    "id": "463510",
+    "url": "https://em-canada.com/classified/463510",
+    "title": "【スタッフ募集】Prince Japanese Steakhouse 🇯🇵🍣",
+    "business_name": "Prince Japanese Steakhouse",
+    "updated_at": "2026-12-20 01:53",
+    "location": "Mississauga, ON",
+    "pay": "$17.95〜 per hour",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "463508",
+    "url": "https://em-canada.com/classified/463508",
+    "title": "【アイリスト募集｜Downtown Toronto・Yorkville】",
+    "business_name": "Studio A Toronto",
+    "updated_at": "2026-12-20 00:45",
+    "location": "Downtown Toronto – Yorkville",
+    "pay": null,
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "勤務日数・時間は柔軟に相談可能"
+  },
+  {
+    "id": "463506",
+    "url": "https://em-canada.com/classified/463506",
+    "title": "The Poke Box - Downtown locations",
+    "business_name": "The Poke Box",
+    "updated_at": "2026-12-20 00:42",
+    "location": "Downtown locations",
+    "pay": null,
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "Must be available on weekdays between 11 AM and 2 PM."
+  },
+  {
+    "id": "463504",
+    "url": "https://em-canada.com/classified/463504",
+    "title": "Jtown by the sea",
+    "business_name": "Jtown by the sea",
+    "updated_at": "2026-12-20 00:30",
+    "location": null,
+    "pay": null,
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
     "id": "463500",
     "url": "https://em-canada.com/classified/463500",
     "title": "日本食レストランマネージャー募集｜Toronto Yokrville area",
@@ -165,21 +434,6 @@
     "shift_periods": [],
     "schedule": "flexible_by_agreement",
     "hours_and_days": "Weekends preferred."
-  },
-  {
-    "id": "463474",
-    "url": "https://em-canada.com/classified/463474",
-    "title": "【トロント】髪色ネイル自由！週1〜OKのゆるっと働ける店舗スタッフ募集",
-    "business_name": null,
-    "updated_at": "2026-12-19 16:26",
-    "location": "Toronto",
-    "pay": "時給$18～",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "週1日・1日4h〜OK"
   },
   {
     "id": "426403",
@@ -1288,26 +1542,6 @@
     "hours_and_days": null
   },
   {
-    "id": "460285",
-    "url": "https://em-canada.com/classified/460285",
-    "title": "新しいバーテンダーを募集しています",
-    "business_name": null,
-    "updated_at": "2026-12-15 12:50",
-    "location": null,
-    "pay": null,
-    "employment_types": [
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "evening",
-      "overnight"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "週2，3回程; 午後5時〜午前1時まで"
-  },
-  {
     "id": "463198",
     "url": "https://em-canada.com/classified/463198",
     "title": "IELTS講師募集",
@@ -1431,25 +1665,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": null
-  },
-  {
-    "id": "447395",
-    "url": "https://em-canada.com/classified/447395",
-    "title": "Ramen Isshin College ラーメン一心 キッチン募集！",
-    "business_name": "Ramen Isshin College",
-    "updated_at": "2026-12-14 11:56",
-    "location": "421 College St, Toronto",
-    "pay": "$18",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening",
-      "overnight"
-    ],
-    "schedule": "fixed",
-    "hours_and_days": "English: Sun - Thu 10:30am –23:30 pm; Friday, Saturday 10:30am - 3:00 am. Japanese: 日 - 木10:00〜11:30pm; 金土 10:00〜3:00am."
   },
   {
     "id": "463202",
@@ -1603,27 +1818,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": "週2日OK〜; 週末勤務可能な方歓迎"
-  },
-  {
-    "id": "458279",
-    "url": "https://em-canada.com/classified/458279",
-    "title": "とんかつレストラン「SAKU」Mississauga店にて、キッチンメンバーを追加募集いたします。",
-    "business_name": "Saku Mississauga",
-    "updated_at": "2026-12-13 15:30",
-    "location": "4048 Confederation Pkwy, Mississauga, ON L5B 0J4",
-    "pay": "$17.95",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "Full time: 週３-4日前後; 11:00〜22:00 (ブレイクあり);週末のどちらかは出勤. Part time: 週2-3日前後; 11:00〜22:00 (ブレイクあり); 11:00〜3:00 / ４：３０〜２２：００ 等"
   },
   {
     "id": "463151",
@@ -2211,25 +2405,6 @@
     "hours_and_days": "Server shift examples: 17:00–23:30 (close) or 15:00–23:30 (close). Must be available to work weekends and holidays."
   },
   {
-    "id": "462192",
-    "url": "https://em-canada.com/classified/462192",
-    "title": "AnimeXtreme スタッフ募集 トロント最大級のアニメショップにてスタッフを募集中です。",
-    "business_name": "AnimeXtreme Inc",
-    "updated_at": "2026-12-10 16:18",
-    "location": "327 Spadina Ave. Main Floor, Toronto, ON M5T 2E9",
-    "pay": null,
-    "employment_types": [
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime"
-    ],
-    "schedule": "fixed",
-    "hours_and_days": "日〜木 12pm -6pm; 金、土 12pm -7pm; 週2-3"
-  },
-  {
     "id": "415571",
     "url": "https://em-canada.com/classified/415571",
     "title": "【らぁめん 豚と煮干し】キッチンスタッフ大募集！！",
@@ -2295,23 +2470,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": null
-  },
-  {
-    "id": "462998",
-    "url": "https://em-canada.com/classified/462998",
-    "title": "〜代理投稿〜 家事手伝いをしてくださる方大募集！ 主にキッチン廻りのお手伝いです。",
-    "business_name": null,
-    "updated_at": "2026-12-10 09:37",
-    "location": null,
-    "pay": null,
-    "employment_types": [],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "日曜日と平日1日もしくは2日出勤できる方。大体、時間は10時頃から15時頃まで。"
   },
   {
     "id": "451902",
@@ -2794,24 +2952,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": "キッチン社員: 週4日フルタイム勤務可能な方"
-  },
-  {
-    "id": "460646",
-    "url": "https://em-canada.com/classified/460646",
-    "title": "Hair salon ✂︎スタイリスト募集✂︎",
-    "business_name": null,
-    "updated_at": "2026-12-08 14:50",
-    "location": null,
-    "pay": "$20/hour (guaranteed for 3 months)",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
   },
   {
     "id": "462902",
