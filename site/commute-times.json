@@ -1,21 +1,30 @@
 {
-  "service_date": "2026-12-22",
+  "service_date": "2026-12-23",
   "departure_time": "17:00",
   "routes": {
+    "463624": {
+      "transit_minutes": 21
+    },
     "463568": {
       "transit_minutes": 30
+    },
+    "394643": {
+      "transit_minutes": 26
     },
     "463573": {
       "transit_minutes": 96
     },
-    "394643": {
-      "transit_minutes": 26
+    "463603": {
+      "transit_minutes": 20
     },
     "451902": {
       "transit_minutes": 16
     },
     "424000": {
       "transit_minutes": 21
+    },
+    "463588": {
+      "transit_minutes": 18
     },
     "438403": {
       "transit_minutes": 11

@@ -1,12 +1,30 @@
 [
   {
+    "id": "463624",
+    "url": "https://em-canada.com/classified/463624",
+    "title": "【バーバック募集】Kensei Bar(トロント・Dundas West)",
+    "business_name": "Kensei Bar",
+    "updated_at": "2026-12-22 22:41",
+    "location": "1173 Dundas St W, Toronto",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening",
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "週2日程度; 平日:深夜0時頃まで; 週末:深夜2時〜3時頃まで"
+  },
+  {
     "id": "463568",
     "url": "https://em-canada.com/classified/463568",
     "title": "【New Ramen Isshin, フルタイム / パートタイム/ 新しい挑戦がしたい方へ 】",
     "business_name": "New Ramen Isshin",
-    "updated_at": "2026-12-21 21:41",
-    "location": "777 Bay Street",
-    "pay": "$18/hour+ (Kitchen & Cashier); $19, $20/hour+ (Manager & Supervisor)",
+    "updated_at": "2026-12-22 22:20",
+    "location": "777 Bay Street (College駅ストア)",
+    "pay": "Kitchen & cashier: $18/hour or more; Manager & supervisor: $19 or $20/hour or more",
     "employment_types": [
       "full_time",
       "part_time"
@@ -14,10 +32,262 @@
     "with_tips": true,
     "tips_included_in_pay": false,
     "shift_periods": [
-      "daytime"
+      "daytime",
+      "evening"
     ],
     "schedule": "not_stated",
-    "hours_and_days": "Monday–Saturday; especially weekday lunch shifts between 10am and 3pm. Shifts may be 3–4 hours. Tentative business hours are 11am–8pm, with work starting around 9 or 10am."
+    "hours_and_days": "Monday–Saturday; full-time or part-time, especially weekday lunch between 10am–3pm. Shifts may be 3–4 hours. Tentative operating hours are 11am–8pm, with work starting at 9 or 10am."
+  },
+  {
+    "id": "462322",
+    "url": "https://em-canada.com/classified/462322",
+    "title": "アシスタントマネージャー、洋食調理師、及びデザート作りに興味のある方。",
+    "business_name": "Zen Nagomi",
+    "updated_at": "2026-12-22 22:16",
+    "location": "Leslie & 16th, 16 Vogell Rd. Unit D, Richmond Hill",
+    "pay": null,
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "フルタイム・パートタイム相談可"
+  },
+  {
+    "id": "462332",
+    "url": "https://em-canada.com/classified/462332",
+    "title": "リッチモンドヒルの日本食レストランでキッチンスタッフを探しています",
+    "business_name": "Taki Japanese Cuisine",
+    "updated_at": "2026-12-22 20:48",
+    "location": "Unit 15&16 360 Highway 7 East, Richmond Hill",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "店舗定休日：月・火"
+  },
+  {
+    "id": "463619",
+    "url": "https://em-canada.com/classified/463619",
+    "title": "Daily Dumpling is looking for two line cooks!",
+    "business_name": "Daily Dumpling",
+    "updated_at": "2026-12-22 19:59",
+    "location": "750 Spadina Ave; 792 College St.",
+    "pay": "$17.95/h",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "Shift length: 10.50–11 hours per shift; working hours: 10:45 am–9:15pm; weekend availability required."
+  },
+  {
+    "id": "394643",
+    "url": "https://em-canada.com/classified/394643",
+    "title": "【スタイリスト募集中 Maya Hair Salon】📍ダウンタウン 🍙モーニング・ランチ付き🇯🇵日本からも応募可",
+    "business_name": "Maya Hair Salon",
+    "updated_at": "2026-12-22 18:23",
+    "location": "635 Bloor St W, Toronto, ON M6G 1K8",
+    "pay": "$20.00/hr and Up",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "Weekend attendance preferred; salon hours 10:00am–8:00pm; closed Sundays."
+  },
+  {
+    "id": "463573",
+    "url": "https://em-canada.com/classified/463573",
+    "title": "JAPADOG Full Time スタッフ募集！",
+    "business_name": "JAPADOG",
+    "updated_at": "2026-12-22 17:38",
+    "location": "Toronto (486 Front Street W; 509 Yonge Street) and Mississauga (100 City Centre Drive)",
+    "pay": "$20/hour (regular); $17.95/hour (probation)",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "rotating",
+    "hours_and_days": "Full-time: 30–40 hours per week; shifts between 8:00 and 24:00; weekends and public holidays required."
+  },
+  {
+    "id": "463574",
+    "url": "https://em-canada.com/classified/463574",
+    "title": "日本人カジノディーラー募集【時給$26＋月ボーナス(最大$1200)】又は、シャッフラー【時給$20+月ボーナス(最大1000)】",
+    "business_name": "Arrise",
+    "updated_at": "2026-12-22 16:39",
+    "location": "North York Centre",
+    "pay": "Game Presenter—morning/afternoon shifts: $26/hour; night shift: $28.6/hour; Shuffler: $20/hour",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening",
+      "overnight"
+    ],
+    "schedule": "fixed",
+    "hours_and_days": "Game Presenter: morning 6:30–15:00, afternoon 14:30–23:00, or night 22:30–翌7:00; 8 hours per day, 5 days and 40 hours per week, with 2 consecutive days off."
+  },
+  {
+    "id": "463603",
+    "url": "https://em-canada.com/classified/463603",
+    "title": "Hairdressers and assistants",
+    "business_name": "H2 Hair Studio",
+    "updated_at": "2026-12-22 14:40",
+    "location": "611 Bloor St W, Toronto",
+    "pay": "Hair stylist: CAD $25〜 per hour (negotiable based on experience); assistant: CAD $18 per hour",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "Full-time; 10:00〜18:00 or 12:00〜20:00; workdays negotiable."
+  },
+  {
+    "id": "460646",
+    "url": "https://em-canada.com/classified/460646",
+    "title": "Hair salon ✂︎スタイリスト募集✂︎",
+    "business_name": "Seefu Hair North York",
+    "updated_at": "2026-12-22 13:34",
+    "location": "North York, Toronto, Ontario",
+    "pay": "$20/hour (guaranteed for the first 3 months)",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "451902",
+    "url": "https://em-canada.com/classified/451902",
+    "title": "JaBistroではSushi Chefを募集しています",
+    "business_name": "JaBistro",
+    "updated_at": "2026-12-22 13:10",
+    "location": "222 RICHMOND ST. W., TORONTO",
+    "pay": "$25.00 ～ $32.00 per hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": null
+  },
+  {
+    "id": "439837",
+    "url": "https://em-canada.com/classified/439837",
+    "title": "KINKA IZAKAYAでキッチンスタッフ・寿司シェフを募集しています!",
+    "business_name": "KINKA IZAKAYA",
+    "updated_at": "2026-12-22 13:10",
+    "location": "398 Church St, Toronto, ON M5B 2A2; 110 Harbour Street, Unit 108B, Toronto, ON M5J 2L9",
+    "pay": "Prep Cook・Kitchen Helper: $17.95～; Sushi Chef: $20.00～",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": null
+  },
+  {
+    "id": "463599",
+    "url": "https://em-canada.com/classified/463599",
+    "title": "新しいバーテンダー",
+    "business_name": null,
+    "updated_at": "2026-12-22 12:57",
+    "location": null,
+    "pay": null,
+    "employment_types": [
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "週2日"
+  },
+  {
+    "id": "444025",
+    "url": "https://em-canada.com/classified/444025",
+    "title": "伝統的な鮨屋Zen Japanese Restaurantキッチンヘルパー, サーバーアシスタント募集",
+    "business_name": "Zen Japanese Restaurant",
+    "updated_at": "2026-12-22 11:29",
+    "location": "7634 Woodbine Avenue, Markham, ON",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "週30～40時間程度。ランチシフト：午前10:30～午後2:30頃、休憩：約2時間。ディナーシフト：午後4:30～午後10:00頃。"
+  },
+  {
+    "id": "424000",
+    "url": "https://em-canada.com/classified/424000",
+    "title": "【Kaminari Ramen Bar キッチンスタッフ募集中！】",
+    "business_name": "Kaminari Ramen Bar",
+    "updated_at": "2026-12-22 10:47",
+    "location": "1330 Queen St W, Toronto, ON M6K 1L4",
+    "pay": "$17.95~",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "463588",
+    "url": "https://em-canada.com/classified/463588",
+    "title": "サンドイッチのお店『EGG CLUB』Union Station店でスタッフ募集！時給$17.95＋チップ",
+    "business_name": "EGG CLUB",
+    "updated_at": "2026-12-22 08:04",
+    "location": "65 Front Street West, Union station, Toronto, ON M5J 1E3 (Fresh Market内)",
+    "pay": "$17.95/hour",
+    "employment_types": [],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "7:30から20:00ごろの5-8時間～; 週に5日以上"
   },
   {
     "id": "423524",
@@ -35,80 +305,6 @@
     "hours_and_days": "毎週日曜日：13時〜16時"
   },
   {
-    "id": "463574",
-    "url": "https://em-canada.com/classified/463574",
-    "title": "日本人カジノディーラー募集【時給$26＋月ボーナス(最大$1200)】又は、シャッフラー【時給$20+月ボーナス(最大1000)】",
-    "business_name": "Arrise",
-    "updated_at": "2026-12-21 17:56",
-    "location": "North York Centre",
-    "pay": "$26/hour (morning/afternoon shifts); $28.6/hour (night shift); Shuffler: $20/hour",
-    "employment_types": [
-      "full_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening",
-      "overnight"
-    ],
-    "schedule": "fixed",
-    "hours_and_days": "Morning: 6:30–15:00; afternoon: 14:30–23:00; night: 22:30–翌7:00. Full time: 5 days/week, 8 hours/day, 40 hours/week; 2 consecutive days off."
-  },
-  {
-    "id": "463573",
-    "url": "https://em-canada.com/classified/463573",
-    "title": "JAPADOG Full Time スタッフ募集！",
-    "business_name": "JAPADOG",
-    "updated_at": "2026-12-21 17:43",
-    "location": "486 Front Street W, Toronto; 509 Yonge Street, Toronto; 100 City Centre Drive, Mississauga",
-    "pay": "$20〜/hour (regular rate); $17.95/hour (trial period)",
-    "employment_types": [
-      "full_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "30〜40 hours per week; shifts between 8:00 and 24:00; weekends and holidays included"
-  },
-  {
-    "id": "394643",
-    "url": "https://em-canada.com/classified/394643",
-    "title": "【スタイリスト募集中 Maya Hair Salon】📍ダウンタウン 🍙モーニング・ランチ付き🇯🇵日本からも応募可",
-    "business_name": "Maya Hair Salon",
-    "updated_at": "2026-12-21 17:29",
-    "location": "635 Bloor St W, Toronto, ON M6G 1K8",
-    "pay": "Guaranteed Salary: $20.00/hr and Up",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "Salon hours: 10:00am〜8:00pm; closed Sunday; weekend work preferred."
-  },
-  {
-    "id": "462332",
-    "url": "https://em-canada.com/classified/462332",
-    "title": "リッチモンドヒルの日本食レストランでキッチンスタッフを探しています",
-    "business_name": "Taki Japanese Cuisine",
-    "updated_at": "2026-12-21 16:53",
-    "location": "Unit 15&16 360 Highway 7 East, Richmond Hill",
-    "pay": null,
-    "employment_types": [],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
-  },
-  {
     "id": "448758",
     "url": "https://em-canada.com/classified/448758",
     "title": "倉庫アシスタント兼配達ドライバー募集",
@@ -122,54 +318,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": "週5日働ける方"
-  },
-  {
-    "id": "451902",
-    "url": "https://em-canada.com/classified/451902",
-    "title": "JaBistroではSushi Chefを募集しています",
-    "business_name": "JaBistro",
-    "updated_at": "2026-12-21 14:05",
-    "location": "222 RICHMOND ST. W., TORONTO",
-    "pay": "$25.00 ～ $32.00 per hour",
-    "employment_types": [],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": null
-  },
-  {
-    "id": "439837",
-    "url": "https://em-canada.com/classified/439837",
-    "title": "KINKA IZAKAYAでキッチンスタッフ・寿司シェフを募集しています!",
-    "business_name": "KINKA IZAKAYA",
-    "updated_at": "2026-12-21 14:05",
-    "location": "398 Church St, Toronto, ON M5B 2A2; 110 Harbour Street, Unit 108B, Toronto, ON M5J 2L9",
-    "pay": "Prep Cook・Kitchen Helper: $17.95～ per hour; Sushi Chef: $20.00～ per hour",
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": null
-  },
-  {
-    "id": "424000",
-    "url": "https://em-canada.com/classified/424000",
-    "title": "【Kaminari Ramen Bar キッチンスタッフ募集中！】",
-    "business_name": "Kaminari Ramen Bar",
-    "updated_at": "2026-12-21 14:03",
-    "location": "1330 Queen St W, Toronto, ON M6K 1L4",
-    "pay": "$17.95~",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
   },
   {
     "id": "442728",
@@ -419,24 +567,6 @@
     ],
     "schedule": "not_stated",
     "hours_and_days": "Full time: around 3–4 days per week, one weekend day required; shifts between 11:00 and 22:00, with a break. Part time: around 2–3 days per week; shifts between 11:00 and 22:00, with examples listed as 11:00–3:00 and 4:30–22:00."
-  },
-  {
-    "id": "460646",
-    "url": "https://em-canada.com/classified/460646",
-    "title": "Hair salon ✂︎スタイリスト募集✂︎",
-    "business_name": "Seefu NorthYork",
-    "updated_at": "2026-12-20 13:21",
-    "location": null,
-    "pay": "$20/hour (guaranteed 3 months)",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
   },
   {
     "id": "463532",
@@ -747,24 +877,6 @@
     ],
     "schedule": "not_stated",
     "hours_and_days": "週2～3日、午後4時30分から"
-  },
-  {
-    "id": "462322",
-    "url": "https://em-canada.com/classified/462322",
-    "title": "洋食調理師、及びデザート作りに興味のある方。",
-    "business_name": "Zen Nagomi",
-    "updated_at": "2026-12-19 12:00",
-    "location": "Leslie＆16th, 16Vogell Rd. Unit D, Richmond Hill",
-    "pay": null,
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": "フルタイム・パートタイム相談可"
   },
   {
     "id": "454009",
@@ -2376,24 +2488,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": "火曜日から日曜日の内、週5日間。1日8時間+ランチ休憩30分"
-  },
-  {
-    "id": "444025",
-    "url": "https://em-canada.com/classified/444025",
-    "title": "伝統的な鮨屋Zen Japanese Restaurantキッチンヘルパー, サーバーアシスタント募集",
-    "business_name": "Zen Japanese Restaurant",
-    "updated_at": "2026-12-11 14:44",
-    "location": "7634 Woodbine Avenue, Markham, ON",
-    "pay": null,
-    "employment_types": [],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening"
-    ],
-    "schedule": "not_stated",
-    "hours_and_days": "週30～40時間程度。ランチシフト：午前10:30～午後2:30頃、ディナーシフト：午後4:30～午後10:00頃のスプリットシフト。曜日や予約状況により勤務時間が多少変更。"
   },
   {
     "id": "463054",
