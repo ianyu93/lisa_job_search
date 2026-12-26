@@ -1,12 +1,48 @@
 [
   {
+    "id": "462332",
+    "url": "https://em-canada.com/classified/462332",
+    "title": "リッチモンドヒルの日本食レストランでキッチンスタッフを探しています",
+    "business_name": "Taki Japanese Cuisine",
+    "updated_at": "2026-12-25 21:43",
+    "location": "Unit 15&16 360 Highway 7 East, Richmond Hill",
+    "pay": null,
+    "employment_types": [],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "463709",
+    "url": "https://em-canada.com/classified/463709",
+    "title": "未経験者歓迎！【Finch駅近辺】居酒屋サーバー募集",
+    "business_name": "九州",
+    "updated_at": "2026-12-25 17:27",
+    "location": "Finch駅の北（Finch駅からバスと徒歩で15分ほど）",
+    "pay": "$17.95/時",
+    "employment_types": [
+      "part_time",
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "evening",
+      "overnight"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "5pm-1amのうち4-6時間、週2日から"
+  },
+  {
     "id": "463657",
     "url": "https://em-canada.com/classified/463657",
     "title": "カジノディラー ・ 時給２6ドル ・ ボーナス月1200フルタイム・ 大人気！ ・ 女性限定",
     "business_name": "Arrise",
-    "updated_at": "2026-12-24 22:03",
-    "location": "North York Centre station",
-    "pay": "$26/hour (morning and afternoon shifts); $28.6/hour (night shift)",
+    "updated_at": "2026-12-25 15:43",
+    "location": "North York Centre駅",
+    "pay": "午前・午後シフト：時給 $26；夜勤シフト：時給 $28.6（+10%）",
     "employment_types": [
       "full_time"
     ],
@@ -18,7 +54,120 @@
       "overnight"
     ],
     "schedule": "fixed",
-    "hours_and_days": "Morning: 6:30–15:00; afternoon: 14:30–23:00; night: 22:30–翌7:00. 5 days/week, 8 hours/day, 40 hours/week; 2 consecutive days off."
+    "hours_and_days": "午前シフト：6:30 ～ 15:00；午後シフト：14:30 ～ 23:00；夜勤シフト：22:30 ～ 翌7:00。週5日・1日8時間・週40時間、休みは連続2日。"
+  },
+  {
+    "id": "463573",
+    "url": "https://em-canada.com/classified/463573",
+    "title": "JAPADOG Full Time スタッフ募集！",
+    "business_name": "JAPADOG",
+    "updated_at": "2026-12-25 15:40",
+    "location": "The Well店 (486 Front Street W, Toronto); Yonge店 (509 Yonge Street, Toronto); Square One Mall店 (100 City Centre Drive, Mississauga)",
+    "pay": "Regular: $20+/hour; trial period: $17.95/hour",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening"
+    ],
+    "schedule": "not_stated",
+    "hours_and_days": "週30〜40時間; 8:00〜24:00の間でシフト制; 土日祝勤務あり"
+  },
+  {
+    "id": "462663",
+    "url": "https://em-canada.com/classified/462663",
+    "title": "【カナダ・トロント／日本からの応募も歓迎】N15 Lash & Beauty Salon アイラッシュ・アイブロウ経験者募集",
+    "business_name": "N15 Lash & Beauty Salon",
+    "updated_at": "2026-12-25 12:09",
+    "location": "Toronto — Queen × Yonge店; Sheppard × Yonge店",
+    "pay": "CAD 19〜25/hour",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": "Full-time: 週5日／1日8時間. Part-time: 勤務日時は応相談."
+  },
+  {
+    "id": "462662",
+    "url": "https://em-canada.com/classified/462662",
+    "title": "【2027年冬新店舗オープン予定】N15 Hair Salon スタイリスト・アシスタント・レセプションスタッフ募集",
+    "business_name": "N15 Salon",
+    "updated_at": "2026-12-25 12:04",
+    "location": "Toronto: 831 Bay Street (College × Bay店); 643 Bay Street (Dundas × Bay店); 4841 Yonge Street (Sheppard × Yonge店); Front × Spadina (planned, near Rogers Centre and opposite The Well)",
+    "pay": "月収目安：CAD 3,000~6,000; 時給 CAD $18.20〜; 時給 CAD $17.95〜",
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": true,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "flexible_by_agreement",
+    "hours_and_days": "アシスタント：フルタイムは週5日／30〜40時間。パートタイムは勤務日時応相談。レセプショニスト：パートタイムは週3日程度、土日勤務必須。"
+  },
+  {
+    "id": "358947",
+    "url": "https://em-canada.com/classified/358947",
+    "title": "日本食寿司レストラン スタッフ募集 (Mount Pleasant Go Station)",
+    "business_name": "Sushi Brampton 2",
+    "updated_at": "2026-12-25 00:46",
+    "location": "70 Commuter Drive Brampton",
+    "pay": null,
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "358945",
+    "url": "https://em-canada.com/classified/358945",
+    "title": "日本食寿司レストラン スタッフ募集 (Airport Rd x Williams Pkwy)",
+    "business_name": null,
+    "updated_at": "2026-12-25 00:46",
+    "location": "490 Chrysler Drive Brampton",
+    "pay": null,
+    "employment_types": [
+      "full_time",
+      "part_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [],
+    "schedule": "not_stated",
+    "hours_and_days": null
+  },
+  {
+    "id": "463574",
+    "url": "https://em-canada.com/classified/463574",
+    "title": "日本人カジノディーラー募集【時給$26＋月ボーナス(最大$1200)】又は、シャッフラー【時給$20+月ボーナス(最大1000)】",
+    "business_name": "Arrise",
+    "updated_at": "2026-12-25 00:35",
+    "location": "North York Centre, Toronto, Canada",
+    "pay": "ディーラー: 時給$26; シャッフラー: 時給$20; 午前・午後シフト: 時給 $26; 夜勤シフト: 時給 $28.6",
+    "employment_types": [
+      "full_time"
+    ],
+    "with_tips": null,
+    "tips_included_in_pay": false,
+    "shift_periods": [
+      "daytime",
+      "evening",
+      "overnight"
+    ],
+    "schedule": "fixed",
+    "hours_and_days": "午前シフト 6:30～15:00、午後シフト 14:30～23:00、夜勤シフト 22:30～翌7:00。1日8時間、週5日・週40時間、休みは連続2日。実際の稼働時間は1日約4～5時間。スケジュールは3ヶ月ごとに固定。"
   },
   {
     "id": "463691",
@@ -34,27 +183,6 @@
     "shift_periods": [],
     "schedule": "not_stated",
     "hours_and_days": null
-  },
-  {
-    "id": "463574",
-    "url": "https://em-canada.com/classified/463574",
-    "title": "日本人カジノディーラー募集【時給$26＋月ボーナス(最大$1200)】又は、シャッフラー【時給$20+月ボーナス(最大1000)】",
-    "business_name": "Arrise",
-    "updated_at": "2026-12-24 17:59",
-    "location": "North York Centre駅",
-    "pay": "ディーラー・午前／午後シフト：時給 $26；ディーラー・夜勤シフト：時給 $28.6；シャッフラー：時給 $20",
-    "employment_types": [
-      "full_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening",
-      "overnight"
-    ],
-    "schedule": "fixed",
-    "hours_and_days": "午前シフト 6:30 ～ 15:00、午後シフト 14:30 ～ 23:00、夜勤シフト 22:30 ～ 翌7:00。週5日・1日8時間・週40時間。休みは連続2日。"
   },
   {
     "id": "463568",
@@ -159,21 +287,6 @@
     "shift_periods": [],
     "schedule": "flexible_by_agreement",
     "hours_and_days": "週末出勤希望（週末勤務を希望）"
-  },
-  {
-    "id": "462332",
-    "url": "https://em-canada.com/classified/462332",
-    "title": "リッチモンドヒルの日本食レストランでキッチンスタッフを探しています",
-    "business_name": "Taki Japanese Cuisine",
-    "updated_at": "2026-12-24 09:50",
-    "location": "Unit 15&16 360 Highway 7 East, Richmond Hill",
-    "pay": null,
-    "employment_types": [],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": "定休日: 月、火"
   },
   {
     "id": "425362",
@@ -376,26 +489,6 @@
     "hours_and_days": "Each walking gig is about 2 hours; work is random depending on weather and number of dogs, with the business especially busy on Fridays and weekends. Dogsitting may be requested for a day off or vacation."
   },
   {
-    "id": "463573",
-    "url": "https://em-canada.com/classified/463573",
-    "title": "JAPADOG Full Time スタッフ募集！",
-    "business_name": "JAPADOG",
-    "updated_at": "2026-12-23 13:50",
-    "location": "486 Front Street W, Toronto; 509 Yonge Street, Toronto; 100 City Centre Drive, Mississauga",
-    "pay": "Regular: $20〜 per hour; probation: $17.95 per hour",
-    "employment_types": [
-      "full_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [
-      "daytime",
-      "evening"
-    ],
-    "schedule": "rotating",
-    "hours_and_days": "週30〜40時間; 8:00〜24:00の間でシフト制; 土日祝勤務あり"
-  },
-  {
     "id": "463651",
     "url": "https://em-canada.com/classified/463651",
     "title": "Daily Dumpling is looking linecooks!",
@@ -432,42 +525,6 @@
     ],
     "schedule": "fixed",
     "hours_and_days": "火曜～土曜（週5日）；ランチ 10:30〜15:00、ディナー 16:30〜22:30頃"
-  },
-  {
-    "id": "462663",
-    "url": "https://em-canada.com/classified/462663",
-    "title": "【カナダ・トロント／日本からの応募も歓迎】N15 Lash & Beauty Salon アイラッシュ・アイブロウ経験者募集",
-    "business_name": "N15 Lash & Beauty Salon",
-    "updated_at": "2026-12-23 12:09",
-    "location": "Toronto — Queen × Yonge店 and Sheppard × Yonge店",
-    "pay": "アイラッシュテクニシャン：時給 CAD 19〜25",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "フルタイム：週5日／1日8時間; パートタイム：勤務日時は応相談"
-  },
-  {
-    "id": "462662",
-    "url": "https://em-canada.com/classified/462662",
-    "title": "【2027年冬新店舗オープン予定】N15 Hair Salon スタイリスト・アシスタント・レセプションスタッフ募集",
-    "business_name": "N15 Hair Salon",
-    "updated_at": "2026-12-23 12:04",
-    "location": "Toronto: 831 Bay Street (College × Bay); 643 Bay Street (Dundas × Bay); 4841 Yonge Street (Sheppard × Yonge); planned Front × Spadina location (near Rogers Centre, opposite The Wel",
-    "pay": "スタイリスト：月収目安 CAD 3,000~6,000; アシスタント：CAD $18.20〜/時; レセプショニスト：CAD $17.95〜/時",
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "flexible_by_agreement",
-    "hours_and_days": "アシスタント（フルタイム）：週5日／30〜40時間。アシスタント（パートタイム）：勤務日時は応相談。レセプショニスト（パートタイム）：週3日程度、土日勤務必須。"
   },
   {
     "id": "463637",
@@ -3244,42 +3301,6 @@
     "pay": "$25–$40/hour",
     "employment_types": [],
     "with_tips": true,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
-  },
-  {
-    "id": "358947",
-    "url": "https://em-canada.com/classified/358947",
-    "title": "日本食寿司レストラン スタッフ募集 (Mount Pleasant Go Station)",
-    "business_name": null,
-    "updated_at": "2026-12-09 00:44",
-    "location": "70 Commuter Drive Brampton",
-    "pay": null,
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": null,
-    "tips_included_in_pay": false,
-    "shift_periods": [],
-    "schedule": "not_stated",
-    "hours_and_days": null
-  },
-  {
-    "id": "358945",
-    "url": "https://em-canada.com/classified/358945",
-    "title": "日本食寿司レストラン スタッフ募集 (Airport Rd x Williams Pkwy)",
-    "business_name": null,
-    "updated_at": "2026-12-09 00:44",
-    "location": "490 Chrysler Drive Brampton",
-    "pay": null,
-    "employment_types": [
-      "full_time",
-      "part_time"
-    ],
-    "with_tips": null,
     "tips_included_in_pay": false,
     "shift_periods": [],
     "schedule": "not_stated",
